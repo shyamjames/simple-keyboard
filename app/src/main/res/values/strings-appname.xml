@@ -3,6 +3,7 @@
 /*
 **
 ** Copyright 2013, The Android Open Source Project
+** Modified by Shyam James, 2026
 **
 ** Licensed under the Apache License, Version 2.0 (the "License");
 ** you may not use this file except in compliance with the License.
@@ -19,8 +20,12 @@
 -->
 
 <resources>
-    <string name="english_ime_name" translatable="false">Simple Keyboard</string>
-    <string name="english_ime_settings" translatable="false">Simple Keyboard Settings</string>
+    <string name="english_ime_name" translatable="false">Project Strings</string>
+    <string name="english_ime_settings" translatable="false">Project Strings Settings</string>
     <string name="privacy_policy_url" translatable="false">https://github.com/rkkr/simple-keyboard/blob/master/PRIVACY.md</string>
     <string name="license_url" translatable="false">https://github.com/rkkr/simple-keyboard/blob/master/LICENSE</string>
+    <!-- The license of the recording requires this credit. -->
+    <string name="sound_credits" translatable="false">Typewriter sounds</string>
+    <string name="sound_credits_summary" translatable="false">Erika 5 typewriter, recorded by Konrad Gutkowski / Work With Sounds. Cut and mixed. CC BY 4.0</string>
+    <string name="sound_credits_url" translatable="false">https://commons.wikimedia.org/wiki/File:WWS_Typewriter.ogg</string>
 </resources>

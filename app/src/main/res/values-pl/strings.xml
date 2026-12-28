@@ -3,6 +3,7 @@
 /*
 **
 ** Copyright 2008, The Android Open Source Project
+** Modified by Shyam James, 2026
 **
 ** Licensed under the Apache License, Version 2.0 (the "License");
 ** you may not use this file except in compliance with the License.
@@ -50,7 +51,7 @@
     <string name="show_number_row">Pokaż oddzielny rząd z cyframi</string>
     <string name="space_swipe">Przesuń kursor przeciągając spację</string>
     <string name="delete_swipe">Usuń poprzez przesunięcie</string>
-    <string name="setup_message">Simple Keyboard nie jest włączona. Kliknij OK, żeby otworzyć ustawienia języka i wprowadzania. Następnie wybierz Simple Keyboard w ustawieniach klawiatury.</string>
+    <string name="setup_message">Project Strings nie jest włączona. Kliknij OK, żeby otworzyć ustawienia języka i wprowadzania. Następnie wybierz Project Strings w ustawieniach klawiatury.</string>
     <string name="user_languages">Włączone języki</string>
     <string name="add_language">Dodaj język</string>
     <string name="remove_language">Usuń język</string>

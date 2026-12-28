@@ -3,6 +3,7 @@
 /*
 **
 ** Copyright 2008, The Android Open Source Project
+** Modified by Shyam James, 2026
 **
 ** Licensed under the Apache License, Version 2.0 (the "License");
 ** you may not use this file except in compliance with the License.
@@ -88,6 +89,8 @@
     <string name="keyboard_theme_light_border" translatable="false">Material Light Border</string>
     <string name="keyboard_theme_dark" translatable="false">Material Dark</string>
     <string name="keyboard_theme_light" translatable="false">Material Light</string>
+    <string name="keyboard_theme_typewriter" translatable="false">Typewriter</string>
+    <string name="keyboard_theme_typewriter_dark" translatable="false">Typewriter Dark</string>
     <string name="keyboard_theme_system" translatable="false">System Default</string>
     <string name="keyboard_theme_system_border" translatable="false">System Default Border</string>
 
@@ -119,7 +122,7 @@
     <string name="show_number_row">Show separate number row</string>
     <string name="space_swipe">Space swipe cursor move</string>
     <string name="delete_swipe">Delete swipe</string>
-    <string name="setup_message">Simple Keyboard is not enabled. Click OK to open Languages &amp; Input settings. You will need to select Simple Keyboard in your current keyboard to use it.</string>
+    <string name="setup_message">Project Strings is not enabled. Click OK to open Languages &amp; Input settings. You will need to select Project Strings in your current keyboard to use it.</string>
     <string name="user_languages">Enabled keyboard languages</string>
     <string name="add_language">Add language</string>
     <string name="remove_language">Remove language</string>

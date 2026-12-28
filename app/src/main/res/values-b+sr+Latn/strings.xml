@@ -3,6 +3,7 @@
 /*
 **
 ** Copyright 2008, The Android Open Source Project
+** Modified by Shyam James, 2026
 **
 ** Licensed under the Apache License, Version 2.0 (the "License");
 ** you may not use this file except in compliance with the License.
@@ -45,5 +46,5 @@
     <string name="show_number_row">Prikaži odvojeni red sa brojevima</string>
     <string name="space_swipe">Prevlačenjem preko razmaka pomera se selektor</string>
     <string name="delete_swipe">Brisanje prevlačenjem</string>
-    <string name="setup_message">Simple Keyboard nije omogućena. Kliknite OK da otvorite podešavanja jezika i unosa. Treba da selektujete Simple Keyboard kao vašu podrazumevanu tastaturu da biste je koristili.</string>
+    <string name="setup_message">Project Strings nije omogućena. Kliknite OK da otvorite podešavanja jezika i unosa. Treba da selektujete Project Strings kao vašu podrazumevanu tastaturu da biste je koristili.</string>
 </resources>

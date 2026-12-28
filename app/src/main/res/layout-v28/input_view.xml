@@ -4,6 +4,7 @@
 **
 ** Copyright 2011, The Android Open Source Project
 ** Copyright 2026, Raimondas Rimkus
+** Modified by Shyam James, 2026
 **
 ** Licensed under the Apache License, Version 2.0 (the "License");
 ** you may not use this file except in compliance with the License.
@@ -19,12 +20,12 @@
 */
 -->
 
-<rkr.simplekeyboard.inputmethod.latin.InputView
+<com.projectstrings.inputmethod.latin.InputView
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     style="?attr/inputViewStyle">
-    <rkr.simplekeyboard.inputmethod.keyboard.MainKeyboardView
+    <com.projectstrings.inputmethod.keyboard.MainKeyboardView
         android:id="@+id/keyboard_view"
         android:layoutDirection="ltr"
         android:layout_gravity="bottom"
@@ -32,4 +33,4 @@
         android:fitsSystemWindows="true"
         android:layout_width="match_parent"
         android:layout_height="wrap_content" />
-</rkr.simplekeyboard.inputmethod.latin.InputView>
+</com.projectstrings.inputmethod.latin.InputView>

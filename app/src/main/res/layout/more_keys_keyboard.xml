@@ -3,6 +3,7 @@
 /*
 **
 ** Copyright 2010, The Android Open Source Project
+** Modified by Shyam James, 2026
 **
 ** Licensed under the Apache License, Version 2.0 (the "License");
 ** you may not use this file except in compliance with the License.
@@ -24,7 +25,7 @@
     android:layout_height="wrap_content"
     android:orientation="vertical"
 >
-    <rkr.simplekeyboard.inputmethod.keyboard.MoreKeysKeyboardView
+    <com.projectstrings.inputmethod.keyboard.MoreKeysKeyboardView
         android:id="@+id/more_keys_keyboard_view"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

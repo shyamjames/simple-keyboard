@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Shyam James
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+
+<resources>
+    <color name="background_typewriter_dark">#232528</color>
+    <color name="popup_background_typewriter_dark">#2E3135</color>
+    <color name="key_text_color_typewriter_dark">#EDE8DA</color>
+    <color name="key_text_inactive_color_typewriter_dark">#99EDE8DA</color>
+    <color name="key_background_pressed_typewriter_dark">#53575D</color>
+
+    <!-- Only the colors differ from the light typewriter. -->
+    <style name="KeyboardTheme.TypewriterDark" parent="KeyboardTheme.Typewriter">
+        <item name="keyboardViewStyle">@style/KeyboardView.TypewriterDark</item>
+        <item name="mainKeyboardViewStyle">@style/MainKeyboardView.TypewriterDark</item>
+        <item name="moreKeysKeyboardViewStyle">@style/MoreKeysKeyboardView.TypewriterDark</item>
+        <item name="functionalTextColor">@color/key_text_color_typewriter_dark</item>
+        <item name="popupPanelBackgroundColor">@color/popup_background_typewriter_dark</item>
+        <item name="keyPressedBackgroundColor">@color/key_background_pressed_typewriter_dark</item>
+        <item name="keyNormalBackgroundColor">@color/background_typewriter_dark</item>
+    </style>
+    <style
+        name="KeyboardView.TypewriterDark"
+        parent="KeyboardView.Typewriter"
+    >
+        <item name="android:background">@color/background_typewriter_dark</item>
+        <item name="keyboardSkin">typewriterDark</item>
+        <item name="keyTextColor">@color/key_text_color_typewriter_dark</item>
+        <item name="keyTextInactivatedColor">@color/key_text_inactive_color_typewriter_dark</item>
+        <item name="keyHintLetterColor">@color/key_text_inactive_color_typewriter_dark</item>
+        <item name="keyHintLabelColor">@color/key_text_inactive_color_typewriter_dark</item>
+        <item name="keyShiftedLetterHintInactivatedColor">@color/key_text_inactive_color_typewriter_dark</item>
+        <item name="keyShiftedLetterHintActivatedColor">@color/key_text_color_typewriter_dark</item>
+        <item name="keyPreviewTextColor">@color/key_text_color_typewriter_dark</item>
+    </style>
+    <style
+        name="MainKeyboardView.TypewriterDark"
+        parent="MainKeyboardView.Typewriter"
+    >
+        <item name="android:background">@color/background_typewriter_dark</item>
+        <item name="keyboardSkin">typewriterDark</item>
+        <item name="keyTextColor">@color/key_text_color_typewriter_dark</item>
+        <item name="keyTextInactivatedColor">@color/key_text_inactive_color_typewriter_dark</item>
+        <item name="keyHintLetterColor">@color/key_text_inactive_color_typewriter_dark</item>
+        <item name="keyHintLabelColor">@color/key_text_inactive_color_typewriter_dark</item>
+        <item name="keyShiftedLetterHintInactivatedColor">@color/key_text_inactive_color_typewriter_dark</item>
+        <item name="keyShiftedLetterHintActivatedColor">@color/key_text_color_typewriter_dark</item>
+        <item name="keyPreviewTextColor">@color/key_text_color_typewriter_dark</item>
+        <item name="languageOnSpacebarTextColor">@color/key_text_inactive_color_typewriter_dark</item>
+    </style>
+    <style
+        name="MoreKeysKeyboardView.TypewriterDark"
+        parent="MoreKeysKeyboardView.Typewriter"
+    >
+        <item name="keyTextColor">@color/key_text_color_typewriter_dark</item>
+        <item name="keyTextInactivatedColor">@color/key_text_inactive_color_typewriter_dark</item>
+        <item name="keyHintLetterColor">@color/key_text_inactive_color_typewriter_dark</item>
+        <item name="keyHintLabelColor">@color/key_text_inactive_color_typewriter_dark</item>
+        <item name="keyShiftedLetterHintInactivatedColor">@color/key_text_inactive_color_typewriter_dark</item>
+        <item name="keyShiftedLetterHintActivatedColor">@color/key_text_color_typewriter_dark</item>
+        <item name="keyPreviewTextColor">@color/key_text_color_typewriter_dark</item>
+    </style>
+</resources>

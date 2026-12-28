@@ -2,6 +2,7 @@
 <!--
 /**
  * Copyright (c) 2008, The Android Open Source Project
+ * Modified by Shyam James, 2026
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -21,7 +22,7 @@
 <!-- for the Input Method Manager. -->
 
 <input-method xmlns:android="http://schemas.android.com/apk/res/android"
-        android:settingsActivity="rkr.simplekeyboard.inputmethod.latin.settings.SettingsActivity"
+        android:settingsActivity="com.projectstrings.inputmethod.latin.settings.SettingsActivity"
         android:supportsSwitchingToNextInputMethod="true">
     <subtype android:icon="@drawable/ic_ime_switcher"
         android:imeSubtypeMode="keyboard"

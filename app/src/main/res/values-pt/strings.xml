@@ -3,6 +3,7 @@
 /*
 **
 ** Copyright 2008, The Android Open Source Project
+** Modified by Shyam James, 2026
 **
 ** Licensed under the Apache License, Version 2.0 (the "License");
 ** you may not use this file except in compliance with the License.
@@ -53,7 +54,7 @@
     <string name="show_number_row">Mostrar números em linha separada</string>
     <string name="space_swipe">Deslizar espaço para mover o cursor</string>
     <string name="delete_swipe">Deslizar retrocesso para apagar</string>
-    <string name="setup_message">O Simple Keyboard não está ativado. Clique em OK para abrir as configurações de Idioma &amp; entrada. É preciso selecionar Simple Keyboard como teclado atual para usá-lo.</string>
+    <string name="setup_message">O Project Strings não está ativado. Clique em OK para abrir as configurações de Idioma &amp; entrada. É preciso selecionar Project Strings como teclado atual para usá-lo.</string>
     <string name="user_languages">Idiomas de teclado ativados</string>
     <string name="add_language">Adicionar idioma</string>
     <string name="remove_language">Remover idioma</string>

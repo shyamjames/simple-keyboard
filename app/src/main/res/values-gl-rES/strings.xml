@@ -3,6 +3,7 @@
 /*
 **
 ** Copyright 2008, The Android Open Source Project
+** Modified by Shyam James, 2026
 **
 ** Licensed under the Apache License, Version 2.0 (the "License");
 ** you may not use this file except in compliance with the License.
@@ -46,5 +47,5 @@
     <string name="show_number_row">Mostrar a ringleira de díxitos separada</string>
     <string name="space_swipe">Desprazamento do cursor do espacio</string>
     <string name="delete_swipe">Eliminar deslizar</string>
-    <string name="setup_message">Simple Keyboard non está habilitado. Prema OK para abrir Idiomas &amp; Axustes de entrada. Necesitará escoller Simple Keyboard no seu teclado actual para usalo.</string>
+    <string name="setup_message">Project Strings non está habilitado. Prema OK para abrir Idiomas &amp; Axustes de entrada. Necesitará escoller Project Strings no seu teclado actual para usalo.</string>
 </resources>

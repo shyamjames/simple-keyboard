@@ -1,6 +1,4 @@
-# Simple Keyboard
-
-[![Crowdin](https://d322cqt584bo4o.cloudfront.net/simple-keyboard/localized.svg)](https://crowdin.com/project/simple-keyboard)
+# Project Strings
 
 <img src="images/screenshot-0.png"
       alt="closeup"
@@ -24,17 +22,12 @@ Feature it doesn't have and probably will never have:
 - Spell checker
 - Swipe typing
 
-## Downloads
-
-[<img src="https://f-droid.org/badge/get-it-on.png"
-      alt="Get it on F-Droid"
-      height="80">](https://f-droid.org/packages/rkr.simplekeyboard.inputmethod/)
-[<img src="https://play.google.com/intl/en_us/badges/images/generic/en-play-badge.png"
-      alt="Get it on Google Play"
-      height="80">](https://play.google.com/store/apps/details?id=rkr.simplekeyboard.inputmethod)
-
 ## Credits
 
 Licensed under Apache License Version 2
 
 This keyboard is based on AOSP LatinIME keyboard. You can get the original source code in https://android.googlesource.com/platform/packages/inputmethods/LatinIME/
+
+Forked from [rkkr/simple-keyboard](https://github.com/rkkr/simple-keyboard) by Raimondas Rimkus and contributors.
+
+The typewriter sounds are cut from a [recording of an Erika 5 typewriter](https://commons.wikimedia.org/wiki/File:WWS_Typewriter.ogg) by Konrad Gutkowski / Work With Sounds, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The recording was cut and mixed by `tools/typewriter_sounds.py`.
