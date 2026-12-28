@@ -112,6 +112,9 @@ public final class SettingsActivity extends SettingsScreen {
                 view -> openUrl(R.string.privacy_policy_url));
         addRow(about, R.drawable.ic_settings_license, getString(R.string.license), null,
                 view -> openUrl(R.string.license_url));
+        addRow(about, R.drawable.ic_settings_keyboard, getString(R.string.app_credits),
+                getString(R.string.app_credits_summary),
+                view -> openUrl(R.string.app_credits_url));
         addRow(about, R.drawable.ic_settings_sound, getString(R.string.sound_credits),
                 getString(R.string.sound_credits_summary),
                 view -> openUrl(R.string.sound_credits_url));

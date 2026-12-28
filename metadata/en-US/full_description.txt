@@ -1,4 +1,4 @@
-This keyboard is created for those who only need a keyboard and nothing more.
+A small and private keyboard with themes that look good. It has no internet permission, so nothing that you type leaves your device.
 
 To enable the keyboard:
 
@@ -10,18 +10,23 @@ To enable the keyboard:
 
 <b>Features:</b>
 
-* Small size (&lt;1MB)
+* Small size (&lt;2MB)
+* Themes: Typewriter, Glass Drops, iOS Style and Material, each in light and dark
+* Glass keys that bend the picture behind them, with your own gradient or photo as the background
+* Typewriter sounds
+* Emojis, with search
+* Word suggestions for English, with optional autocorrect
 * Adjustable keyboard height for more screen space
 * Number row
 * Swipe space to move pointer
 * Delete swipe
-* Custom theme colors
+* Custom colors for the Material themes
 * Minimal permissions (only Vibrate)
 * Ads-free
 
 <b>Features it doesn’t have and probably will never have:</b>
 
-* Emojis
 * GIFs
-* Spell checker
 * Swipe typing
+
+Based on Simple Keyboard by Raimondas Rimkus and contributors.

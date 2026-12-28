@@ -22,8 +22,11 @@
 <resources>
     <string name="english_ime_name" translatable="false">Project Strings</string>
     <string name="english_ime_settings" translatable="false">Project Strings Settings</string>
-    <string name="privacy_policy_url" translatable="false">https://github.com/rkkr/simple-keyboard/blob/master/PRIVACY.md</string>
-    <string name="license_url" translatable="false">https://github.com/rkkr/simple-keyboard/blob/master/LICENSE</string>
+    <string name="privacy_policy_url" translatable="false">https://github.com/shyamjames/simple-keyboard/blob/master/PRIVACY.md</string>
+    <string name="license_url" translatable="false">https://github.com/shyamjames/simple-keyboard/blob/master/LICENSE</string>
+    <string name="app_credits" translatable="false">Based on Simple Keyboard</string>
+    <string name="app_credits_summary" translatable="false">By Raimondas Rimkus and contributors, from the AOSP LatinIME keyboard. Apache License 2.0</string>
+    <string name="app_credits_url" translatable="false">https://github.com/rkkr/simple-keyboard</string>
     <!-- The license of the recording requires this credit. -->
     <string name="sound_credits" translatable="false">Typewriter sounds</string>
     <string name="sound_credits_summary" translatable="false">Erika 5 typewriter, recorded by Konrad Gutkowski / Work With Sounds. Cut and mixed. CC BY 4.0</string>

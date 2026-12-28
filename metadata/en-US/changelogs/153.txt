@@ -1,0 +1,3 @@
+* First version of Project Strings
+* Flat glass keys with backgrounds, gradients and photos
+* New icon

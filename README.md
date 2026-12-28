@@ -1,34 +1,41 @@
+<img src="images/icon.svg"
+      alt="Project Strings icon: a key with two strings, one of them plucked"
+      width="96"/>
+
 # Project Strings
 
-<img src="images/screenshot-0.png"
-      alt="closeup"
-      width="500"/>
-      
+A small and private keyboard for Android with glass, typewriter and other themes.
+
+<img src="images/themes.png"
+      alt="The keyboard with three glass backgrounds and the typewriter theme"
+      width="640"/>
+
 ## About
 
 Features:
-- Small size (<1MB)
+- Small size (<2MB)
+- Themes: Typewriter, Glass Drops, iOS Style and Material, each in light and dark
+- Glass keys that bend the picture behind them: choose a background, two colors for your own gradient, or a photo
+- Typewriter sounds
+- Emojis, with search
+- Word suggestions for English, with optional autocorrect
 - Adjustable keyboard height for more screen space
 - Number row
 - Swipe space to move pointer
 - Delete swipe
-- Custom theme colors
+- Custom colors for the Material themes
 - Minimal permissions (only Vibrate)
 - Ads-free
 
-Feature it doesn't have and probably will never have:
-- Emojis
+Features it doesn't have and probably will never have:
 - GIFs
-- Spell checker
 - Swipe typing
 
 ## Credits
 
-Licensed under Apache License Version 2
+Project Strings is a changed version of [Simple Keyboard](https://github.com/rkkr/simple-keyboard) by Raimondas Rimkus and contributors, which is based on the [AOSP LatinIME keyboard](https://android.googlesource.com/platform/packages/inputmethods/LatinIME/). Thank you for the great work!
 
-This keyboard is based on AOSP LatinIME keyboard. You can get the original source code in https://android.googlesource.com/platform/packages/inputmethods/LatinIME/
-
-Forked from [rkkr/simple-keyboard](https://github.com/rkkr/simple-keyboard) by Raimondas Rimkus and contributors.
+Both and this project are licensed under the [Apache License 2.0](LICENSE).
 
 The typewriter sounds are cut from a [recording of an Erika 5 typewriter](https://commons.wikimedia.org/wiki/File:WWS_Typewriter.ogg) by Konrad Gutkowski / Work With Sounds, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The recording was cut and mixed by `tools/typewriter_sounds.py`.
 
