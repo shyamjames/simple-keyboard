@@ -17,12 +17,16 @@
 package com.projectstrings.inputmethod.latin.settings;
 
 import android.app.AlertDialog;
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.graphics.Color;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.net.Uri;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -34,16 +38,22 @@ import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.SeekBar;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.projectstrings.inputmethod.R;
 import com.projectstrings.inputmethod.keyboard.KeyboardPreview;
 import com.projectstrings.inputmethod.keyboard.KeyboardTheme;
+import com.projectstrings.inputmethod.keyboard.internal.GlassBackdrop;
 import com.projectstrings.inputmethod.latin.utils.ResourceUtils;
 
+import java.io.IOException;
 import java.util.Locale;
+import java.util.function.IntConsumer;
 
 /** Theme, size and color of the keyboard, with a preview that follows the sliders. */
 public final class AppearanceSettingsActivity extends SettingsScreen {
+    private static final String TAG = AppearanceSettingsActivity.class.getSimpleName();
+    private static final int REQUEST_PHOTO = 1;
     private static final float PERCENT = 100f;
     /** Width of the preview in proportion to the screen. */
     private static final float PREVIEW_SCALE = 0.62f;
@@ -92,6 +102,10 @@ public final class AppearanceSettingsActivity extends SettingsScreen {
                 res.getInteger(R.integer.config_bottom_offset_step), new BottomOffsetValue(),
                 null, false);
 
+        if (KeyboardTheme.getKeyboardTheme(getPrefs()).isGlass()) {
+            addBackgrounds();
+            return;
+        }
         addHeading(getString(R.string.settings_group_color));
         if (KeyboardTheme.getKeyboardTheme(getPrefs()).mCustomColorSupport) {
             addColors(addGroup());
@@ -161,15 +175,131 @@ public final class AppearanceSettingsActivity extends SettingsScreen {
         }
         addSwatch(swatches, isPreset ? getColor(R.color.settings_tile) : color,
                 getString(R.string.settings_color_custom), !isPreset,
-                isPreset ? R.drawable.ic_settings_add : 0, view -> showColorDialog(color));
+                isPreset ? R.drawable.ic_settings_add : 0, view -> showColorDialog(
+                        R.string.settings_color_custom, color, this::saveColor));
+    }
+
+    private void addBackgrounds() {
+        final String background = GlassBackdrop.read(getPrefs());
+        final boolean isDark = mParams.mThemeId == KeyboardTheme.THEME_ID_GLASS_DROPS_DARK;
+        final LinearLayout group = addGroup(R.string.settings_group_background);
+        final GridLayout swatches = new GridLayout(this);
+        swatches.setBackgroundColor(getColor(R.color.settings_card));
+        swatches.setColumnCount(GlassBackdrop.PRESETS.length + 1);
+        swatches.setPadding(dp(12), dp(12), dp(12), dp(12));
+        group.addView(swatches);
+        for (int i = 0; i < GlassBackdrop.PRESETS.length; i++) {
+            final String preset = GlassBackdrop.PRESETS[i];
+            addSwatch(swatches, GlassBackdrop.getPresetColors(i, isDark),
+                    getString(GlassBackdrop.PRESET_NAMES[i]), preset.equals(background), 0,
+                    view -> saveBackground(preset));
+        }
+        final int plain = KeyboardPreviewView.getDefaultColor(getResources(), mParams.mThemeId);
+        addSwatch(swatches, new int[] {plain, plain}, getString(R.string.glass_background_plain),
+                GlassBackdrop.PLAIN.equals(background), 0,
+                view -> saveBackground(GlassBackdrop.PLAIN));
+
+        final int[] gradient = GlassBackdrop.getGradientColors(background);
+        if (gradient == null) {
+            final int[] preset = GlassBackdrop.getPresetColors(0, isDark);
+            addRow(group, R.drawable.ic_settings_appearance,
+                    getString(R.string.glass_background_gradient),
+                    getString(R.string.glass_background_gradient_summary),
+                    view -> saveBackground(GlassBackdrop.createGradient(
+                            preset[0], preset[preset.length - 1])));
+        } else {
+            addGradientColor(group, R.string.glass_background_first_color, gradient[0],
+                    color -> saveBackground(GlassBackdrop.createGradient(color, gradient[1])));
+            addGradientColor(group, R.string.glass_background_second_color, gradient[1],
+                    color -> saveBackground(GlassBackdrop.createGradient(gradient[0], color)));
+        }
+        final boolean isPhoto = GlassBackdrop.isPhoto(background);
+        addRow(group, R.drawable.ic_settings_photo, getString(R.string.glass_background_photo),
+                getString(isPhoto ? R.string.glass_background_photo_change
+                        : R.string.glass_background_photo_summary), view -> choosePhoto());
+        if (isPhoto) {
+            addSlider(group, Settings.PREF_GLASS_BACKGROUND,
+                    R.string.glass_background_photo_position, 0, 100, 5, new PhotoPosition(),
+                    null, false);
+        }
+        addNote(getString(R.string.glass_background_note));
+    }
+
+    private void addGradientColor(final LinearLayout group, final int titleRes, final int color,
+            final IntConsumer listener) {
+        final View row = addRow(group, R.drawable.ic_settings_appearance, getString(titleRes),
+                toHex(color), view -> showColorDialog(titleRes, color, listener));
+        final GradientDrawable circle = new GradientDrawable();
+        circle.setShape(GradientDrawable.OVAL);
+        circle.setSize(dp(24), dp(24));
+        circle.setColor(color);
+        circle.setStroke(dp(1), getColor(R.color.settings_outline));
+        final ImageView icon = row.findViewById(R.id.settings_row_icon);
+        icon.setImageTintList(null);
+        icon.setImageDrawable(circle);
+    }
+
+    private void saveBackground(final String background) {
+        getPrefs().edit().putString(Settings.PREF_GLASS_BACKGROUND, background).apply();
+        GlassBackdrop.deleteOtherPhotos(this, background);
+        onSettingChanged();
+        rebuild();
+    }
+
+    private void choosePhoto() {
+        final Intent intent = new Intent(Intent.ACTION_GET_CONTENT)
+                .addCategory(Intent.CATEGORY_OPENABLE).setType("image/*");
+        try {
+            startActivityForResult(intent, REQUEST_PHOTO);
+        } catch (final ActivityNotFoundException e) {
+            Log.w(TAG, "No app to choose a photo", e);
+            showPhotoError();
+        }
+    }
+
+    @Override
+    protected void onActivityResult(final int request, final int result, final Intent data) {
+        super.onActivityResult(request, result, data);
+        final Uri uri = data == null ? null : data.getData();
+        if (request != REQUEST_PHOTO || result != RESULT_OK || uri == null) {
+            return;
+        }
+        new Thread(() -> {
+            String background = null;
+            try {
+                background = GlassBackdrop.savePhoto(getApplicationContext(), uri);
+            } catch (final IOException | RuntimeException | OutOfMemoryError e) {
+                Log.w(TAG, "Can't use the photo", e);
+            }
+            final String newBackground = background;
+            runOnUiThread(() -> {
+                if (newBackground == null) {
+                    showPhotoError();
+                } else {
+                    saveBackground(newBackground);
+                }
+            });
+        }, "GlassPhoto").start();
+    }
+
+    private void showPhotoError() {
+        Toast.makeText(getApplicationContext(), R.string.glass_background_photo_error,
+                Toast.LENGTH_LONG).show();
     }
 
     private void addSwatch(final GridLayout swatches, final int color, final String name,
             final boolean isSelected, final int icon, final View.OnClickListener listener) {
+        addSwatch(swatches, new int[] {color, color}, name, isSelected, icon, listener)
+                .setEnabled(!isRestricted(Settings.PREF_KEYBOARD_COLOR));
+    }
+
+    private View addSwatch(final GridLayout swatches, final int[] colors, final String name,
+            final boolean isSelected, final int icon, final View.OnClickListener listener) {
+        final int color = colors[colors.length / 2];
         final ImageView swatch = new ImageView(this);
-        final GradientDrawable circle = new GradientDrawable();
+        final GradientDrawable circle = new GradientDrawable(
+                GradientDrawable.Orientation.TL_BR, colors);
         circle.setShape(GradientDrawable.OVAL);
-        circle.setColor(color);
         circle.setStroke(dp(isSelected ? 3 : 1),
                 getColor(isSelected ? R.color.settings_accent : R.color.settings_outline));
         // Leaves a gap around the circle, so that the whole 52dp can be touched.
@@ -180,7 +310,6 @@ public final class AppearanceSettingsActivity extends SettingsScreen {
             swatch.setColorFilter(isBright(color) ? Color.BLACK : Color.WHITE);
         }
         swatch.setContentDescription(name);
-        swatch.setEnabled(!isRestricted(Settings.PREF_KEYBOARD_COLOR));
         swatch.setOnClickListener(listener);
         swatch.setAccessibilityDelegate(new View.AccessibilityDelegate() {
             @Override
@@ -201,6 +330,7 @@ public final class AppearanceSettingsActivity extends SettingsScreen {
         params.bottomMargin = dp(2);
         params.setGravity(Gravity.CENTER);
         swatches.addView(swatch, params);
+        return swatch;
     }
 
     /** @param color the color, or null for the one of the theme. */
@@ -214,7 +344,8 @@ public final class AppearanceSettingsActivity extends SettingsScreen {
         rebuild();
     }
 
-    private void showColorDialog(final int startColor) {
+    private void showColorDialog(final int titleRes, final int startColor,
+            final IntConsumer listener) {
         final int[] parts = {
             Color.red(startColor), Color.green(startColor), Color.blue(startColor)};
         final int[] names = {R.string.settings_color_red, R.string.settings_color_green,
@@ -269,10 +400,10 @@ public final class AppearanceSettingsActivity extends SettingsScreen {
             layout.addView(row);
         }
         new AlertDialog.Builder(this)
-                .setTitle(R.string.settings_color_custom)
+                .setTitle(titleRes)
                 .setView(layout)
                 .setPositiveButton(android.R.string.ok, (dialog, which) ->
-                        saveColor(Color.rgb(parts[0], parts[1], parts[2])))
+                        listener.accept(Color.rgb(parts[0], parts[1], parts[2])))
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
     }
@@ -283,6 +414,45 @@ public final class AppearanceSettingsActivity extends SettingsScreen {
 
     private static boolean isBright(final int color) {
         return Color.luminance(color) > 0.18f;
+    }
+
+    private final class PhotoPosition implements SliderValue {
+        @Override
+        public int read() {
+            return GlassBackdrop.getPhotoPosition(GlassBackdrop.read(getPrefs()));
+        }
+
+        @Override
+        public int readDefault() {
+            return GlassBackdrop.DEFAULT_PHOTO_POSITION;
+        }
+
+        @Override
+        public void write(final int value) {
+            getPrefs().edit().putString(Settings.PREF_GLASS_BACKGROUND, getBackground(value))
+                    .apply();
+        }
+
+        @Override
+        public void writeDefault() {
+            write(readDefault());
+        }
+
+        @Override
+        public String getText(final int value) {
+            return getString(R.string.abbreviation_unit_percent, Integer.toString(value));
+        }
+
+        @Override
+        public void onPreview(final int value) {
+            mParams = mParams.copy();
+            mParams.mGlassBackground = getBackground(value);
+            updatePreview();
+        }
+
+        private String getBackground(final int position) {
+            return GlassBackdrop.setPhotoPosition(GlassBackdrop.read(getPrefs()), position);
+        }
     }
 
     private final class HeightValue implements SliderValue {

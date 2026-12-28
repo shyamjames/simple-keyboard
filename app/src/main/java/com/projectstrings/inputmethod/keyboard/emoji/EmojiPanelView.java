@@ -36,6 +36,7 @@ import com.projectstrings.inputmethod.keyboard.Key;
 import com.projectstrings.inputmethod.keyboard.Keyboard;
 import com.projectstrings.inputmethod.keyboard.KeyboardActionListener;
 import com.projectstrings.inputmethod.keyboard.MainKeyboardView;
+import com.projectstrings.inputmethod.keyboard.internal.GlassBackdrop;
 import com.projectstrings.inputmethod.latin.common.Constants;
 
 /**
@@ -152,7 +153,7 @@ public final class EmojiPanelView extends LinearLayout
     }
 
     public void open(final int backgroundColor, final String lettersLabel) {
-        setBackgroundColor(backgroundColor);
+        GlassBackdrop.setBackground(this, backgroundColor, true /* isCovering */);
         final Keyboard keyboard = mKeyboardView.getKeyboard();
         final Key deleteKey = keyboard.getKey(Constants.CODE_DELETE);
         mBarView.setButtons(lettersLabel, mKeyboardView.getLabelTypeface(),

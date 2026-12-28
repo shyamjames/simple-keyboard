@@ -26,6 +26,7 @@ import android.view.ContextThemeWrapper;
 import android.view.View;
 
 import com.projectstrings.inputmethod.R;
+import com.projectstrings.inputmethod.keyboard.internal.GlassSkin;
 import com.projectstrings.inputmethod.keyboard.internal.KeyDrawParams;
 import com.projectstrings.inputmethod.latin.Subtype;
 import com.projectstrings.inputmethod.latin.common.Constants;
@@ -44,6 +45,8 @@ public final class KeyboardPreview {
         public int mThemeId;
         /** Background color, only used by the themes that support it. */
         public int mColor;
+        /** See GlassBackdrop, only used by the glass themes. */
+        public String mGlassBackground;
         public Subtype mSubtype;
         /** Text on the spacebar if there is more than one language, or null. */
         public String mLanguageName;
@@ -131,6 +134,9 @@ public final class KeyboardPreview {
             // The regular view uses the theme and the color that are in use.
             mTheme = mPreviewTheme;
             mCustomColor = mParams.mColor;
+            if (mSkin instanceof GlassSkin) {
+                ((GlassSkin) mSkin).setBackground(mParams.mGlassBackground);
+            }
         }
 
         @Override

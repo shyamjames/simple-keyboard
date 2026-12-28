@@ -25,6 +25,9 @@ import com.projectstrings.inputmethod.keyboard.Keyboard;
 public abstract class KeyboardSkin {
     public abstract void setKeyboard(Keyboard keyboard);
 
+    /** Sets the padding of the view, which the background has to cover as well. */
+    public void setPadding(final int left, final int top, final int right, final int bottom) {}
+
     /** Makes the press of a key visible, even if it is very short. */
     public abstract void onKeyPressed(Key key);
 

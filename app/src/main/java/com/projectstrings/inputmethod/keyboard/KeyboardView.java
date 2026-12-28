@@ -145,14 +145,15 @@ public class KeyboardView extends View {
         mPaint.setAntiAlias(true);
     }
 
-    private static KeyboardSkin createSkin(final Context context, final int skin) {
+    private KeyboardSkin createSkin(final Context context, final int skin) {
         switch (skin) {
         case SKIN_TYPEWRITER:
         case SKIN_TYPEWRITER_DARK:
             return new TypewriterSkin(context, skin == SKIN_TYPEWRITER_DARK);
         case SKIN_GLASS:
         case SKIN_GLASS_DARK:
-            return new GlassSkin(skin == SKIN_GLASS_DARK);
+            return new GlassSkin(context, skin == SKIN_GLASS_DARK,
+                    this instanceof MainKeyboardView /* isInUse */);
         default:
             return null;
         }
@@ -292,6 +293,8 @@ public class KeyboardView extends View {
                 background.draw(canvas);
             }
             if (mSkin != null) {
+                mSkin.setPadding(getPaddingLeft(), getPaddingTop(), getPaddingRight(),
+                        getPaddingBottom());
                 mSkin.beginFrame();
                 canvas.translate(getPaddingLeft(), getPaddingTop());
                 mSkin.drawBackground(canvas);

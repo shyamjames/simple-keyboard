@@ -22,6 +22,9 @@
     <color name="key_text_inactive_color_glass_drops">#8C17191C</color>
     <color name="key_background_pressed_glass_drops">#C6CACF</color>
 
+    <!-- The picture behind the glass continues above the keyboard, as high as the suggestions. -->
+    <dimen name="glass_backdrop_headroom">42dp</dimen>
+
     <fraction name="glass_top_padding">4%p</fraction>
     <fraction name="glass_bottom_padding">4%p</fraction>
     <fraction name="glass_vertical_gap">6%p</fraction>

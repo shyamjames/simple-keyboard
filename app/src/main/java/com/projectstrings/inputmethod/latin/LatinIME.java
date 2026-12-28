@@ -64,6 +64,7 @@ import com.projectstrings.inputmethod.keyboard.KeyboardId;
 import com.projectstrings.inputmethod.keyboard.KeyboardSwitcher;
 import com.projectstrings.inputmethod.keyboard.MainKeyboardView;
 import com.projectstrings.inputmethod.keyboard.emoji.EmojiSearchView;
+import com.projectstrings.inputmethod.keyboard.internal.GlassBackdrop;
 import com.projectstrings.inputmethod.latin.common.Constants;
 import com.projectstrings.inputmethod.latin.common.StringUtils;
 import com.projectstrings.inputmethod.latin.define.DebugFlags;
@@ -1105,7 +1106,8 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
             }
             final SharedPreferences prefs = PreferenceManagerCompat.getDeviceSharedPreferences(this);
             final int keyboardColor = Settings.readKeyboardColor(prefs, this);
-            window.setNavigationBarColor(keyboardColor);
+            window.setNavigationBarColor(
+                    GlassBackdrop.getNavigationBarColor(this, keyboardColor));
             window.setNavigationBarContrastEnforced(false);
             final int flag = WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
             if (ResourceUtils.isBrightColor(keyboardColor)) {

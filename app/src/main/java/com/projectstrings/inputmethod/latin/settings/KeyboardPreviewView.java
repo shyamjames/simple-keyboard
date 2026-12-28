@@ -37,6 +37,7 @@ import com.projectstrings.inputmethod.R;
 import com.projectstrings.inputmethod.compat.PreferenceManagerCompat;
 import com.projectstrings.inputmethod.keyboard.KeyboardPreview;
 import com.projectstrings.inputmethod.keyboard.KeyboardTheme;
+import com.projectstrings.inputmethod.keyboard.internal.GlassBackdrop;
 import com.projectstrings.inputmethod.latin.RichInputMethodManager;
 import com.projectstrings.inputmethod.latin.utils.LocaleResourceUtils;
 import com.projectstrings.inputmethod.latin.utils.ResourceUtils;
@@ -114,6 +115,7 @@ public final class KeyboardPreviewView extends View {
         final KeyboardPreview.Params params = new KeyboardPreview.Params();
         params.mThemeId = themeId;
         params.mColor = getDefaultColor(res, themeId);
+        params.mGlassBackground = GlassBackdrop.read(prefs);
         params.mSubtype = richImm.getCurrentSubtype();
         params.mLanguageName = richImm.hasMultipleEnabledSubtypes()
                 ? LocaleResourceUtils.getLanguageDisplayNameInLocale(params.mSubtype.getLocale())
@@ -182,7 +184,9 @@ public final class KeyboardPreviewView extends View {
     private String getKey(final KeyboardPreview.Params p, final int width) {
         final Resources res = getResources();
         final Configuration config = res.getConfiguration();
-        return p.mThemeId + "/" + p.mColor + "/" + p.mSubtype + "/" + p.mLanguageName + "/"
+        final boolean isGlass = p.mThemeId == KeyboardTheme.THEME_ID_GLASS_DROPS
+                || p.mThemeId == KeyboardTheme.THEME_ID_GLASS_DROPS_DARK;
+        return p.mThemeId + "/" + p.mColor + "/" + (isGlass ? p.mGlassBackground : "") + "/" + p.mSubtype + "/" + p.mLanguageName + "/"
                 + p.mWidth + "x" + p.mHeight + "+" + p.mBottomOffset + "/" + p.mShowNumberRow
                 + p.mShowSpecialChars + p.mShowLanguageSwitchKey + "/" + width + "/"
                 + config.uiMode + "/" + config.densityDpi + "/" + config.fontScale + "/"

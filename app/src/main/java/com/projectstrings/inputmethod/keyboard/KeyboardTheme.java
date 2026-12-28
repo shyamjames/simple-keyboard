@@ -85,6 +85,10 @@ public final class KeyboardTheme {
         return mThemeId == THEME_ID_IOS || mThemeId == THEME_ID_IOS_DARK;
     }
 
+    public boolean isGlass() {
+        return mThemeId == THEME_ID_GLASS_DROPS || mThemeId == THEME_ID_GLASS_DROPS_DARK;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (o == this) return true;

@@ -21,9 +21,11 @@
 package com.projectstrings.inputmethod.keyboard.internal;
 
 import android.animation.ValueAnimator;
+import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.RadialGradient;
 import android.graphics.Shader;
@@ -32,14 +34,19 @@ import android.os.SystemClock;
 import android.util.LruCache;
 import android.util.SparseArray;
 
+import com.projectstrings.inputmethod.compat.PreferenceManagerCompat;
 import com.projectstrings.inputmethod.keyboard.Key;
 import com.projectstrings.inputmethod.keyboard.Keyboard;
 import com.projectstrings.inputmethod.keyboard.KeyboardId;
 import com.projectstrings.inputmethod.latin.common.Constants;
 
+import java.util.function.IntConsumer;
+import java.util.stream.IntStream;
+
 /**
- * Keys like drops of clear glass that lie on a matt surface. The light comes from the top left:
- * it shines on that side, goes through the body and collects at the bottom right.
+ * Keys like thin, flat panes of clear glass. They lie on a picture, which they bend at their
+ * edges, or on a matt surface. The light comes from the top left: it shines on the rim on that
+ * side and, after it went through the glass, on the opposite one.
  */
 public final class GlassSkin extends KeyboardSkin {
     /** Regular keys, keys like shift and delete, and the enter key. */
@@ -48,7 +55,7 @@ public final class GlassSkin extends KeyboardSkin {
     private static final int STYLE_WARM = 2;
 
     /** Room around a key for its shadow, in proportion to the key height. */
-    private static final float MARGIN = 0.36f;
+    private static final float MARGIN = 0.16f;
     /** Corner radius in proportion to the shorter side. */
     private static final float CORNER = 0.44f;
     /** Exponent of the corner curve. 2 is a circle. */
@@ -56,12 +63,21 @@ public final class GlassSkin extends KeyboardSkin {
     /** Width of the curved part of the glass, in proportion to the key height. */
     private static final float BEVEL = 0.095f;
 
+    // On a picture, the glass is curved further inwards, and it bends the light so far that the
+    // edges show what lies nearer to the middle. All in proportion to the shorter side.
+    private static final float LENS_WIDTH = 0.27f;
+    private static final float LENS_SHIFT = 0.17f;
+    /** Limits the shift at the outline, where the glass is as good as vertical. */
+    private static final float LENS_FLATNESS = 0.16f;
+    /** How much more blue light is bent than red light. */
+    private static final float DISPERSION = 0.16f;
+
     // Unit vector that points towards the light.
     private static final float LIGHT_X = -0.62f;
     private static final float LIGHT_Y = -0.785f;
 
     // A pressed drop swells and swings back like a spring.
-    private static final float SWELL = 0.07f;
+    private static final float SWELL = 0.04f;
     private static final float STIFFNESS = 900.0f;
     private static final float DAMPING = 27.0f;
     private static final float MAX_STEP_SECONDS = 0.004f;
@@ -79,10 +95,15 @@ public final class GlassSkin extends KeyboardSkin {
         float mShadow;
         float mDarkEdge;
         float mRim;
-        float mHighlight;
         int mWarm;
         float[] mWarmth;
         float mPressedFace;
+        // The same for the glass on a picture, which is clearer.
+        int[] mLensFaces;
+        float[] mLensFaceTop;
+        float[] mLensFaceBottom;
+        float[] mLensWarmth;
+        float mLensPressedFace;
     }
 
     private static final Palette LIGHT = new Palette();
@@ -91,16 +112,20 @@ public final class GlassSkin extends KeyboardSkin {
         LIGHT.mSurface = 0xFFE4E5E8;
         LIGHT.mSurfaceLight = 0x8CFFFFFF;
         LIGHT.mFaces = new int[] { 0xFFFFFFFF, 0xFFA9B4BA, 0xFFFFE3BF };
-        LIGHT.mFaceTop = new float[] { 0.20f, 0.46f, 0.50f };
-        LIGHT.mFaceBottom = new float[] { 0.34f, 0.24f, 0.40f };
+        LIGHT.mFaceTop = new float[] { 0.52f, 0.34f, 0.62f };
+        LIGHT.mFaceBottom = new float[] { 0.44f, 0.28f, 0.54f };
         LIGHT.mShade = 0xFF4A545C;
-        LIGHT.mShadow = 0.38f;
-        LIGHT.mDarkEdge = 0.42f;
+        LIGHT.mShadow = 0.26f;
+        LIGHT.mDarkEdge = 0.16f;
         LIGHT.mRim = 0.95f;
-        LIGHT.mHighlight = 0.95f;
         LIGHT.mWarm = 0xFFFFC98C;
-        LIGHT.mWarmth = new float[] { 0.42f, 0.16f, 0.95f };
+        LIGHT.mWarmth = new float[] { 0.00f, 0.00f, 0.30f };
         LIGHT.mPressedFace = 0.62f;
+        LIGHT.mLensFaces = new int[] { 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF };
+        LIGHT.mLensFaceTop = new float[] { 0.14f, 0.04f, 0.46f };
+        LIGHT.mLensFaceBottom = new float[] { 0.10f, 0.02f, 0.42f };
+        LIGHT.mLensWarmth = new float[] { 0.00f, 0.00f, 0.00f };
+        LIGHT.mLensPressedFace = 0.45f;
 
         DARK.mSurface = 0xFF1B1D21;
         DARK.mSurfaceLight = 0x33566070;
@@ -108,13 +133,17 @@ public final class GlassSkin extends KeyboardSkin {
         DARK.mFaceTop = new float[] { 0.20f, 0.10f, 0.34f };
         DARK.mFaceBottom = new float[] { 0.10f, 0.05f, 0.22f };
         DARK.mShade = 0xFF000000;
-        DARK.mShadow = 0.62f;
-        DARK.mDarkEdge = 0.55f;
+        DARK.mShadow = 0.40f;
+        DARK.mDarkEdge = 0.30f;
         DARK.mRim = 0.62f;
-        DARK.mHighlight = 0.60f;
         DARK.mWarm = 0xFFFFB86B;
-        DARK.mWarmth = new float[] { 0.26f, 0.10f, 0.62f };
+        DARK.mWarmth = new float[] { 0.00f, 0.00f, 0.25f };
         DARK.mPressedFace = 0.34f;
+        DARK.mLensFaces = new int[] { 0xFFFFFFFF, 0xFF000000, 0xFFFFFFFF };
+        DARK.mLensFaceTop = new float[] { 0.08f, 0.10f, 0.20f };
+        DARK.mLensFaceBottom = new float[] { 0.05f, 0.12f, 0.16f };
+        DARK.mLensWarmth = new float[] { 0.00f, 0.00f, 0.00f };
+        DARK.mLensPressedFace = 0.26f;
     }
 
     /** The spring of the key at one position. */
@@ -126,7 +155,41 @@ public final class GlassSkin extends KeyboardSkin {
         boolean mIsTapped;
     }
 
+    /** The shape of the glass for one size of keys. */
+    private static final class Lens {
+        final int mWidth;
+        final int mHeight;
+        /** How far every pixel is shifted. */
+        final float[] mShiftX;
+        final float[] mShiftY;
+        final int[] mAlpha;
+
+        Lens(final int width, final int height) {
+            mWidth = width;
+            mHeight = height;
+            mShiftX = new float[width * height];
+            mShiftY = new float[width * height];
+            mAlpha = new int[width * height];
+        }
+    }
+
+    private final Context mContext;
+    private final boolean mIsDark;
+    /** Whether this is the keyboard for typing and not a picture of it. */
+    private final boolean mIsInUse;
     private final Palette mPalette;
+    // The picture behind the keys, see GlassBackdrop.
+    private String mBackground = GlassBackdrop.PLAIN;
+    private GlassBackdrop mBackdrop;
+    private int[] mBackdropPixels;
+    private final SparseArray<Lens> mLenses = new SparseArray<>();
+    /** What is visible through the keys, by position and size. */
+    private final LruCache<String, Bitmap> mViews = new LruCache<>(120);
+    private final Paint mTintPaint = new Paint();
+    private int mPaddingLeft;
+    private int mPaddingTop;
+    private int mPaddingRight;
+    private int mPaddingBottom;
     private final SparseArray<Motion> mMotions = new SparseArray<>();
     private final LruCache<Long, Bitmap> mDrops = new LruCache<>(40);
     private final Paint mPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
@@ -135,7 +198,10 @@ public final class GlassSkin extends KeyboardSkin {
     private long mLastFrameTime;
     private boolean mIsAnimating;
 
-    public GlassSkin(final boolean isDark) {
+    public GlassSkin(final Context context, final boolean isDark, final boolean isInUse) {
+        mContext = context;
+        mIsDark = isDark;
+        mIsInUse = isInUse;
         mPalette = isDark ? DARK : LIGHT;
     }
 
@@ -146,6 +212,49 @@ public final class GlassSkin extends KeyboardSkin {
         // the strips above and below the keyboard have the plain color.
         mSurfacePaint.setShader(new RadialGradient(0, 0, 1,
                 mPalette.mSurfaceLight, mPalette.mSurfaceLight & 0xFFFFFF, Shader.TileMode.CLAMP));
+        setBackground(GlassBackdrop.read(
+                PreferenceManagerCompat.getDeviceSharedPreferences(mContext)));
+    }
+
+    /** @param background the description of the picture, see {@link GlassBackdrop}. */
+    public void setBackground(final String background) {
+        if (!background.equals(mBackground)) {
+            mBackground = background;
+            mDrops.evictAll();
+            releaseBackdrop();
+        }
+    }
+
+    private void releaseBackdrop() {
+        mBackdrop = null;
+        mBackdropPixels = null;
+        mViews.evictAll();
+    }
+
+    @Override
+    public void setPadding(final int left, final int top, final int right, final int bottom) {
+        mPaddingLeft = left;
+        mPaddingTop = top;
+        mPaddingRight = right;
+        mPaddingBottom = bottom;
+    }
+
+    private void updateBackdrop() {
+        if (mBackground.equals(GlassBackdrop.PLAIN)) {
+            return;
+        }
+        final int width = mPaddingLeft + mKeyboard.mOccupiedWidth + mPaddingRight;
+        final int height = mPaddingTop + mKeyboard.mOccupiedHeight + mPaddingBottom;
+        if (mBackdrop == null || mBackdrop.mBitmap.getWidth() != width
+                || mBackdrop.mBitmap.getHeight() != height + mBackdrop.mHeadroom) {
+            releaseBackdrop();
+            mBackdrop = GlassBackdrop.create(mContext, mBackground, mIsDark, width, height);
+            if (mIsInUse) {
+                GlassBackdrop.setCurrent(mBackdrop);
+                // Previews read the photo again and again, but the keyboard doesn't.
+                GlassBackdrop.releasePhoto();
+            }
+        }
     }
 
     @Override
@@ -156,6 +265,9 @@ public final class GlassSkin extends KeyboardSkin {
     @Override
     public void deallocateMemory() {
         mDrops.evictAll();
+        mViews.evictAll();
+        mLenses.clear();
+        mBackdropPixels = null;
     }
 
     // Keys are identified by position, because a key is a different object after each shift change.
@@ -176,6 +288,7 @@ public final class GlassSkin extends KeyboardSkin {
 
     @Override
     public void beginFrame() {
+        updateBackdrop();
         final long now = SystemClock.uptimeMillis();
         // After an idle time, start with the length of a regular frame.
         final float elapsed = (mIsAnimating ? Math.min(now - mLastFrameTime, 34) : 16) / 1000.0f;
@@ -240,6 +353,10 @@ public final class GlassSkin extends KeyboardSkin {
 
     @Override
     public void drawBackground(final Canvas canvas) {
+        if (mBackdrop != null) {
+            drawBackdrop(canvas);
+            return;
+        }
         final float width = mKeyboard.mOccupiedWidth;
         final float height = mKeyboard.mOccupiedHeight;
         canvas.save();
@@ -249,10 +366,141 @@ public final class GlassSkin extends KeyboardSkin {
         canvas.restore();
     }
 
+    private void drawBackdrop(final Canvas canvas) {
+        final int right = mKeyboard.mOccupiedWidth + mPaddingRight;
+        final int bottom = mKeyboard.mOccupiedHeight + mPaddingBottom;
+        canvas.save();
+        canvas.clipRect(-mPaddingLeft, -mPaddingTop, right, bottom);
+        canvas.drawBitmap(mBackdrop.mBitmap, -mPaddingLeft,
+                -mPaddingTop - mBackdrop.mHeadroom, null);
+        if (mPaddingBottom > 0) {
+            // The buttons of the navigation bar have to be readable too.
+            final int tint = mBackdrop.mTint;
+            mTintPaint.setShader(new LinearGradient(0, mKeyboard.mOccupiedHeight,
+                    0, mKeyboard.mOccupiedHeight + mPaddingBottom * 0.4f,
+                    tint & 0xFFFFFF, tint, Shader.TileMode.CLAMP));
+            canvas.drawRect(-mPaddingLeft, mKeyboard.mOccupiedHeight, right, bottom, mTintPaint);
+        }
+        canvas.restore();
+    }
+
+    /** @return the part of the picture behind the key, as it looks through the glass. */
+    private Bitmap getView(final Key key, final int width, final int height) {
+        final String cacheKey = key.getX() + "," + key.getY() + "," + width + "," + height;
+        final Bitmap cached = mViews.get(cacheKey);
+        if (cached != null) {
+            return cached;
+        }
+        final Bitmap picture = mBackdrop.mBitmap;
+        final int pictureWidth = picture.getWidth();
+        final int pictureHeight = picture.getHeight();
+        if (mBackdropPixels == null) {
+            mBackdropPixels = new int[pictureWidth * pictureHeight];
+            picture.getPixels(mBackdropPixels, 0, pictureWidth, 0, 0, pictureWidth, pictureHeight);
+        }
+        final Lens lens = getLens(width, height);
+        final int left = mPaddingLeft + key.getX();
+        final int top = mPaddingTop + mBackdrop.mHeadroom + key.getY();
+        final int tintAlpha = Color.alpha(mBackdrop.mTint);
+        final int tintRed = Color.red(mBackdrop.mTint) * tintAlpha;
+        final int tintGreen = Color.green(mBackdrop.mTint) * tintAlpha;
+        final int tintBlue = Color.blue(mBackdrop.mTint) * tintAlpha;
+        final int[] pixels = new int[width * height];
+        final int[] source = mBackdropPixels;
+        forEachRow(height, y -> {
+            for (int x = 0; x < width; x++) {
+                final int i = y * width + x;
+                final int alpha = lens.mAlpha[i];
+                if (alpha == 0) {
+                    continue;
+                }
+                final float shiftX = lens.mShiftX[i];
+                final float shiftY = lens.mShiftY[i];
+                final int color;
+                if (shiftX == 0 && shiftY == 0) {
+                    color = source[clamp(top + y, pictureHeight) * pictureWidth
+                            + clamp(left + x, pictureWidth)];
+                } else {
+                    final float red = 1.0f - DISPERSION * 0.5f;
+                    final float blue = 1.0f + DISPERSION * 0.5f;
+                    color = (sample(left + x + shiftX * red, top + y + shiftY * red, 16) << 16)
+                            | (sample(left + x + shiftX, top + y + shiftY, 8) << 8)
+                            | sample(left + x + shiftX * blue, top + y + shiftY * blue, 0);
+                }
+                pixels[i] = (alpha << 24)
+                        | ((((color >> 16) & 0xFF) * (255 - tintAlpha) + tintRed) / 255 << 16)
+                        | ((((color >> 8) & 0xFF) * (255 - tintAlpha) + tintGreen) / 255 << 8)
+                        | (((color & 0xFF) * (255 - tintAlpha) + tintBlue) / 255);
+            }
+        });
+        final Bitmap bitmap = Bitmap.createBitmap(pixels, width, height, Bitmap.Config.ARGB_8888);
+        mViews.put(cacheKey, bitmap);
+        return bitmap;
+    }
+
+    /** Uses all processor cores, because the keyboard waits for the pictures of its keys. */
+    private static void forEachRow(final int count, final IntConsumer action) {
+        IntStream.range(0, count).parallel().forEach(action);
+    }
+
+    private static int clamp(final int value, final int size) {
+        return Math.max(0, Math.min(size - 1, value));
+    }
+
+    /** @return one color channel of the picture between four pixels. */
+    private int sample(final float x, final float y, final int shift) {
+        final int width = mBackdrop.mBitmap.getWidth();
+        final int height = mBackdrop.mBitmap.getHeight();
+        final int floorX = (int) Math.floor(x);
+        final int floorY = (int) Math.floor(y);
+        final float shareX = x - floorX;
+        final float shareY = y - floorY;
+        final int x0 = clamp(floorX, width);
+        final int x1 = clamp(floorX + 1, width);
+        final int row0 = clamp(floorY, height) * width;
+        final int row1 = clamp(floorY + 1, height) * width;
+        final int[] pixels = mBackdropPixels;
+        final float upper = ((pixels[row0 + x0] >> shift) & 0xFF) * (1 - shareX)
+                + ((pixels[row0 + x1] >> shift) & 0xFF) * shareX;
+        final float lower = ((pixels[row1 + x0] >> shift) & 0xFF) * (1 - shareX)
+                + ((pixels[row1 + x1] >> shift) & 0xFF) * shareX;
+        return Math.round(upper * (1 - shareY) + lower * shareY);
+    }
+
+    private Lens getLens(final int width, final int height) {
+        final int cacheKey = (width << 16) | height;
+        final Lens cached = mLenses.get(cacheKey);
+        if (cached != null) {
+            return cached;
+        }
+        final Lens lens = new Lens(width, height);
+        final float size = Math.min(width, height);
+        forEachRow(height, y -> {
+            final Drop drop = new Drop(mPalette, width, height, STYLE_CLEAR, false, true);
+            for (int x = 0; x < width; x++) {
+                final int i = y * width + x;
+                final float distance = drop.getDistance(
+                        x + 0.5f - width * 0.5f, y + 0.5f - height * 0.5f);
+                lens.mAlpha[i] = Math.round(255 * Drop.smoothStep(0.72f, -0.72f, distance));
+                final float curve = 1.0f - Math.max(-distance, 0.0f) / (LENS_WIDTH * size);
+                if (curve > 0.0f) {
+                    // The slope of a quarter circle.
+                    final float shift = LENS_SHIFT * size * Math.min(curve, 1.0f) / (float)
+                            Math.sqrt(Math.max(1.0f - curve * curve, 0.0f) + LENS_FLATNESS);
+                    lens.mShiftX[i] = -drop.mNormalX * shift;
+                    lens.mShiftY[i] = -drop.mNormalY * shift;
+                }
+            }
+        });
+        mLenses.put(cacheKey, lens);
+        return lens;
+    }
+
     @Override
     public void drawKeyCap(final Key key, final Canvas canvas) {
-        final int width = key.getWidth();
-        final int height = key.getHeight();
+        // The keys of a row differ by a pixel. With even sizes, they share their pictures.
+        final int width = key.getWidth() & ~1;
+        final int height = key.getHeight() & ~1;
         if (width <= 0 || height <= 0) {
             return;
         }
@@ -261,6 +509,9 @@ public final class GlassSkin extends KeyboardSkin {
         final float position = Math.max(0.0f, Math.min(1.0f, getPosition(key)));
         final int margin = getMargin(height);
         mPaint.setAlpha(Constants.Color.ALPHA_OPAQUE);
+        if (mBackdrop != null) {
+            canvas.drawBitmap(getView(key, width, height), 0, 0, mPaint);
+        }
         canvas.drawBitmap(getDrop(width, height, style, false), -margin, -margin, mPaint);
         if (position > 0.0f) {
             mPaint.setAlpha(Math.round(Constants.Color.ALPHA_OPAQUE * position));
@@ -299,10 +550,12 @@ public final class GlassSkin extends KeyboardSkin {
         final int fullWidth = width + 2 * margin;
         final int fullHeight = height + 2 * margin;
         final int[] pixels = new int[fullWidth * fullHeight];
-        final Drop drop = new Drop(mPalette, width, height, style, isPressed);
+        final boolean isLens = mBackdrop != null;
         // Between the ends of a wide key, all the columns look the same.
         final int end = Math.min((fullWidth + 1) / 2, margin + height);
-        for (int y = 0; y < fullHeight; y++) {
+        forEachRow(fullHeight, y -> {
+            // Drops keep the color that they mix, so every row needs its own.
+            final Drop drop = new Drop(mPalette, width, height, style, isPressed, isLens);
             final float centerY = y + 0.5f - margin - height * 0.5f;
             final int row = y * fullWidth;
             for (int x = 0; x < end; x++) {
@@ -313,8 +566,8 @@ public final class GlassSkin extends KeyboardSkin {
             for (int x = end; x < fullWidth - end; x++) {
                 pixels[row + x] = pixels[row + end - 1];
             }
-        }
-        drop.addWarmLight(pixels, fullWidth, fullHeight);
+            drop.addWarmLight(pixels, y, fullWidth, fullHeight);
+        });
         return pixels;
     }
 
@@ -323,6 +576,8 @@ public final class GlassSkin extends KeyboardSkin {
         private final Palette mPalette;
         private final int mStyle;
         private final boolean mIsPressed;
+        /** Whether the glass lies on a picture. */
+        private final boolean mIsLens;
         private final float mHalfWidth;
         private final float mHalfHeight;
         private final float mRadius;
@@ -341,7 +596,8 @@ public final class GlassSkin extends KeyboardSkin {
         private float mAlpha;
 
         Drop(final Palette palette, final int width, final int height, final int style,
-                final boolean isPressed) {
+                final boolean isPressed, final boolean isLens) {
+            mIsLens = isLens;
             mPalette = palette;
             mStyle = style;
             mIsPressed = isPressed;
@@ -364,11 +620,14 @@ public final class GlassSkin extends KeyboardSkin {
             if (cornerX > 0 && cornerY > 0) {
                 final double u = cornerX / mRadius;
                 final double v = cornerY / mRadius;
-                final double length = Math.pow(Math.pow(u, CORNER_POWER)
-                        + Math.pow(v, CORNER_POWER), 1.0 / CORNER_POWER);
-                final double k = Math.pow(length, 1.0 - CORNER_POWER) / mRadius;
-                final double gradientX = Math.pow(u, CORNER_POWER - 1.0) * k;
-                final double gradientY = Math.pow(v, CORNER_POWER - 1.0) * k;
+                final double powerU = Math.pow(u, CORNER_POWER - 1.0);
+                final double powerV = Math.pow(v, CORNER_POWER - 1.0);
+                final double sum = u * powerU + v * powerV;
+                final double length = Math.pow(sum, 1.0 / CORNER_POWER);
+                // The same as length to the power of (1 - CORNER_POWER).
+                final double k = length / sum / mRadius;
+                final double gradientX = powerU * k;
+                final double gradientY = powerV * k;
                 final double gradient = Math.max(Math.hypot(gradientX, gradientY), 1e-5);
                 mNormalX = (float) (signX * gradientX / gradient);
                 mNormalY = (float) (signY * gradientY / gradient);
@@ -391,7 +650,7 @@ public final class GlassSkin extends KeyboardSkin {
         }
 
         private static float gauss(final float x) {
-            return (float) Math.exp(-x * x);
+            return x * x > 16.0f ? 0.0f : (float) Math.exp(-x * x);
         }
 
         private static float smoothStep(final float from, final float to, final float x) {
@@ -419,15 +678,15 @@ public final class GlassSkin extends KeyboardSkin {
             // The shadow falls to the bottom right. It is closer when the drop is pressed.
             final float lift = mIsPressed ? 0.55f : 1.0f;
             final float shadowDistance =
-                    getDistance(x - 2.6f * mUnit * lift, y - 3.4f * mUnit * lift);
+                    getDistance(x - 0.3f * mUnit * lift, y - 0.9f * mUnit * lift);
             final float distance = getDistance(x, y);
             final float normalX = mNormalX;
             final float normalY = mNormalY;
             final float coverage = smoothStep(0.72f, -0.72f, distance);
             if (coverage < 1.0f) {
                 final float soft = 1.0f / (1.0f
-                        + (float) Math.exp(shadowDistance / (4.6f * mUnit * lift * 0.62f)));
-                final float contact = 0.22f * (float) Math.exp(
+                        + (float) Math.exp(shadowDistance / (1.3f * mUnit * lift)));
+                final float contact = 0.12f * (float) Math.exp(
                         -Math.max(distance, 0.0f) / (0.9f * mUnit));
                 add(mPalette.mShade, mPalette.mShadow * (soft + contact));
             }
@@ -447,25 +706,19 @@ public final class GlassSkin extends KeyboardSkin {
 
             // The body lets most of the surface through.
             final float down = (y + mHalfHeight) / (2 * mHalfHeight);
-            add(mPalette.mFaces[mStyle], mPalette.mFaceTop[mStyle]
-                    + (mPalette.mFaceBottom[mStyle] - mPalette.mFaceTop[mStyle]) * down);
+            final float top = (mIsLens ? mPalette.mLensFaceTop : mPalette.mFaceTop)[mStyle];
+            final float bottom =
+                    (mIsLens ? mPalette.mLensFaceBottom : mPalette.mFaceBottom)[mStyle];
+            add((mIsLens ? mPalette.mLensFaces : mPalette.mFaces)[mStyle],
+                    top + (bottom - top) * down);
             if (mIsPressed) {
-                add(0xFFFFFFFF, mPalette.mPressedFace);
+                add(0xFFFFFFFF, mIsLens ? mPalette.mLensPressedFace : mPalette.mPressedFace);
             }
 
-            // The curved part bends the light: it shows what is on the other side of the drop.
+            // Only the outermost part is curved, so there is little shade.
             final float bevel = getBevel(depth / mBevel);
-            add(mPalette.mShade, bevel * near * 0.42f);
-            add(0xFFFFFFFF, bevel * far * 0.75f * mPalette.mRim);
-            // Where the curve begins, the glass has a second, faint outline.
-            final float inner = gauss((depth - mBevel) / (0.75f * mUnit));
-            add(0xFFFFFFFF, inner * (0.16f + 0.34f * near) * mPalette.mRim);
-            add(mPalette.mShade, gauss((depth - mBevel * 1.22f) / (1.1f * mUnit))
-                    * (0.05f + 0.07f * far));
-
-            // Light that went through the whole body.
-            final float edge = 1.0f - smoothStep(0.0f, mHalfHeight * 0.9f, depth);
-            add(0xFFFFFFFF, 0.30f * edge * edge * far * mPalette.mRim);
+            add(mPalette.mShade, bevel * near * 0.10f);
+            add(0xFFFFFFFF, bevel * far * 0.22f * mPalette.mRim);
 
             // The thin dark line of the outline, and the shining rim next to it.
             final float line = gauss(Math.max(depth - 0.18f * mUnit, 0.0f)
@@ -476,15 +729,8 @@ public final class GlassSkin extends KeyboardSkin {
                     + 0.40f * (float) Math.exp(-depth / (rimWidth * 3.2f))
                             * smoothStep(0.0f, rimWidth, depth);
             final float direction = 0.34f + 0.66f * Math.min(1.0f,
-                    (float) (Math.pow(near, 1.6) + Math.pow(far, 1.2)));
+                    (float) (near > 0 ? Math.pow(near, 1.6) : Math.pow(far, 1.2)));
             add(0xFFFFFFFF, mPalette.mRim * rim * direction);
-
-            // The reflection of the lamp follows the corner, and the opposite one answers.
-            add(0xFFFFFFFF, mPalette.mHighlight * smoothStep(0.90f, 0.985f, near)
-                    * smoothStep(mBevel * 0.85f, mBevel * 1.15f, depth)
-                    * smoothStep(mBevel * 2.35f, mBevel * 1.75f, depth));
-            add(0xFFFFFFFF, 0.45f * mPalette.mHighlight * smoothStep(0.90f, 0.99f, far)
-                    * gauss((depth - mBevel * 1.1f) / (mBevel * 0.35f)));
 
             // Put the drop over its shadow.
             final float bodyAlpha = mAlpha * coverage;
@@ -507,33 +753,35 @@ public final class GlassSkin extends KeyboardSkin {
         }
 
         /** The body collects the light at the bottom right, also a little on the surface there. */
-        void addWarmLight(final int[] pixels, final int width, final int height) {
-            final float warmth = mPalette.mWarmth[mStyle] * (mIsPressed ? 1.3f : 1.0f);
+        void addWarmLight(final int[] pixels, final int y, final int width, final int height) {
+            final float warmth = (mIsLens ? mPalette.mLensWarmth : mPalette.mWarmth)[mStyle]
+                    * (mIsPressed ? 1.3f : 1.0f);
             final float size = Math.min(mHalfWidth, mHalfHeight);
             final float centerX = width * 0.5f + mHalfWidth - size * 0.24f;
             final float centerY = height * 0.5f + mHalfHeight - size * 0.20f;
             final float radiusX = size * 0.74f;
             final float radiusY = size * 0.60f;
             final int from = Math.max(0, (int) (centerX - radiusX * 2.2f));
-            for (int y = Math.max(0, (int) (centerY - radiusY * 2.2f)); y < height; y++) {
-                for (int x = from; x < width; x++) {
-                    final float dx = (x + 0.5f - centerX) / radiusX;
-                    final float dy = (y + 0.5f - centerY) / radiusY;
-                    final float light = warmth * (float) Math.exp(-(dx * dx + dy * dy));
-                    if (light < 0.004f) {
-                        continue;
-                    }
-                    final float distance = getDistance(x + 0.5f - width * 0.5f,
-                            y + 0.5f - height * 0.5f);
-                    final int color = pixels[y * width + x];
-                    mAlpha = Color.alpha(color) / 255.0f;
-                    mRed = Color.red(color);
-                    mGreen = Color.green(color);
-                    mBlue = Color.blue(color);
-                    add(mPalette.mWarm, light * (distance < 0 ? 1.0f
-                            : 0.75f * (float) Math.exp(-distance / (3.0f * mUnit))));
-                    pixels[y * width + x] = toColor(1.0f);
+            if (warmth <= 0.0f || y < centerY - radiusY * 2.2f) {
+                return;
+            }
+            for (int x = from; x < width; x++) {
+                final float dx = (x + 0.5f - centerX) / radiusX;
+                final float dy = (y + 0.5f - centerY) / radiusY;
+                final float light = warmth * (float) Math.exp(-(dx * dx + dy * dy));
+                if (light < 0.004f) {
+                    continue;
                 }
+                final float distance = getDistance(x + 0.5f - width * 0.5f,
+                        y + 0.5f - height * 0.5f);
+                final int color = pixels[y * width + x];
+                mAlpha = Color.alpha(color) / 255.0f;
+                mRed = Color.red(color);
+                mGreen = Color.green(color);
+                mBlue = Color.blue(color);
+                add(mPalette.mWarm, light * (distance < 0 ? 1.0f
+                        : 0.75f * (float) Math.exp(-distance / (3.0f * mUnit))));
+                pixels[y * width + x] = toColor(1.0f);
             }
         }
     }

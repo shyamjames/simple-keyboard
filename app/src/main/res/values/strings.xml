@@ -197,13 +197,31 @@
     <string name="settings_group_size">Size</string>
     <string name="settings_group_color">Color</string>
     <string name="settings_group_layouts">Layouts</string>
-    <string name="settings_color_unavailable">The colors of this theme can\'t be changed. All four Material themes let you pick one.</string>
+    <string name="settings_color_unavailable">The colors of this theme can\'t be changed. The four Material themes let you pick one, and Glass Drops has backgrounds.</string>
     <string name="settings_color_default">Default color</string>
     <string name="settings_color_custom">Custom color</string>
     <string name="settings_color_option">Color <xliff:g id="COLOR" example="#ECEFF1">%s</xliff:g></string>
     <string name="settings_color_red">Red</string>
     <string name="settings_color_green">Green</string>
     <string name="settings_color_blue">Blue</string>
+    <!-- Backgrounds of the Glass Drops themes -->
+    <string name="settings_group_background">Background</string>
+    <string name="glass_background_lagoon">Lagoon</string>
+    <string name="glass_background_sunset">Sunset</string>
+    <string name="glass_background_orchid">Orchid</string>
+    <string name="glass_background_meadow">Meadow</string>
+    <string name="glass_background_ember">Ember</string>
+    <string name="glass_background_plain">Plain</string>
+    <string name="glass_background_gradient">Your own gradient</string>
+    <string name="glass_background_gradient_summary">Pick two colors</string>
+    <string name="glass_background_first_color">First color</string>
+    <string name="glass_background_second_color">Second color</string>
+    <string name="glass_background_photo">Your own photo</string>
+    <string name="glass_background_photo_summary">The keyboard keeps a copy on this device</string>
+    <string name="glass_background_photo_change">Tap to choose another one</string>
+    <string name="glass_background_photo_position">Photo position</string>
+    <string name="glass_background_photo_error">This picture can\'t be opened</string>
+    <string name="glass_background_note">The glass gets lighter or darker by itself, so that the letters stay readable. Dark photos look best with the dark version of the theme.</string>
     <string name="settings_search_languages">Search languages</string>
     <string name="settings_no_languages_found">No language found</string>
     <string name="settings_theme_light">Light</string>

@@ -35,6 +35,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.projectstrings.inputmethod.R;
+import com.projectstrings.inputmethod.keyboard.internal.GlassBackdrop;
 
 import java.util.List;
 
@@ -154,7 +155,7 @@ public final class SuggestionBarView extends FrameLayout {
     }
 
     void setStyle(final int backgroundColor, final Typeface typeface) {
-        setBackgroundColor(backgroundColor);
+        GlassBackdrop.setBackground(this, backgroundColor, false /* isCovering */);
         for (final TextView view : mWordViews) {
             view.setTypeface(typeface);
         }

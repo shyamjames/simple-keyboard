@@ -29,6 +29,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.projectstrings.inputmethod.R;
+import com.projectstrings.inputmethod.keyboard.internal.GlassBackdrop;
 
 import java.util.List;
 
@@ -120,7 +121,7 @@ public final class EmojiSearchView extends LinearLayout
     }
 
     public void open(final int backgroundColor) {
-        setBackgroundColor(backgroundColor);
+        GlassBackdrop.setBackground(this, backgroundColor, false /* isCovering */);
         setVisibility(VISIBLE);
         setQuery("");
     }
