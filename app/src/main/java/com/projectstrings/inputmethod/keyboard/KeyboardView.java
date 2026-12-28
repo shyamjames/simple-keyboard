@@ -40,6 +40,8 @@ import com.projectstrings.inputmethod.R;
 import com.projectstrings.inputmethod.compat.PreferenceManagerCompat;
 import com.projectstrings.inputmethod.keyboard.internal.KeyDrawParams;
 import com.projectstrings.inputmethod.keyboard.internal.KeyVisualAttributes;
+import com.projectstrings.inputmethod.keyboard.internal.GlassSkin;
+import com.projectstrings.inputmethod.keyboard.internal.KeyboardSkin;
 import com.projectstrings.inputmethod.keyboard.internal.TypewriterSkin;
 import com.projectstrings.inputmethod.latin.common.Constants;
 import com.projectstrings.inputmethod.latin.settings.Settings;
@@ -65,8 +67,10 @@ public class KeyboardView extends View {
     // This should be aligned with the keyboardSkin attribute in attrs.xml.
     private static final int SKIN_TYPEWRITER = 1;
     private static final int SKIN_TYPEWRITER_DARK = 2;
+    private static final int SKIN_GLASS = 3;
+    private static final int SKIN_GLASS_DARK = 4;
     /** Draws the keyboard instead of the background drawables, or null. */
-    protected final TypewriterSkin mSkin;
+    protected final KeyboardSkin mSkin;
     private final boolean mShowKeyHintLetters;
     /** Label color of the pressed key, or 0 if it is the regular one. */
     private final int mKeyPressedTextColor;
@@ -122,8 +126,7 @@ public class KeyboardView extends View {
         mVerticalCorrection = keyboardViewAttr.getDimension(
                 R.styleable.KeyboardView_verticalCorrection, 0.0f);
         final int skin = keyboardViewAttr.getInt(R.styleable.KeyboardView_keyboardSkin, 0);
-        mSkin = (skin == SKIN_TYPEWRITER || skin == SKIN_TYPEWRITER_DARK)
-                ? new TypewriterSkin(context, skin == SKIN_TYPEWRITER_DARK) : null;
+        mSkin = createSkin(context, skin);
         // Hint letters in the corner don't fit on the round keys of a skin.
         mShowKeyHintLetters = mSkin == null && keyboardViewAttr.getBoolean(
                 R.styleable.KeyboardView_showKeyHintLetters, true);
@@ -140,6 +143,23 @@ public class KeyboardView extends View {
         keyAttr.recycle();
 
         mPaint.setAntiAlias(true);
+    }
+
+    private static KeyboardSkin createSkin(final Context context, final int skin) {
+        switch (skin) {
+        case SKIN_TYPEWRITER:
+        case SKIN_TYPEWRITER_DARK:
+            return new TypewriterSkin(context, skin == SKIN_TYPEWRITER_DARK);
+        case SKIN_GLASS:
+        case SKIN_GLASS_DARK:
+            return new GlassSkin(skin == SKIN_GLASS_DARK);
+        default:
+            return null;
+        }
+    }
+
+    protected Typeface getSpacebarTypeface() {
+        return mSkin instanceof TypewriterSkin ? Typeface.SERIF : Typeface.DEFAULT;
     }
 
     private static void blendAlpha(final Paint paint, final int alpha) {
@@ -324,13 +344,22 @@ public class KeyboardView extends View {
         params.mAnimAlpha = Constants.Color.ALPHA_OPAQUE;
 
         if (mSkin != null) {
+            final float scale = mSkin.getKeyScale(key);
+            if (scale != 1.0f) {
+                canvas.save();
+                canvas.scale(scale, scale, key.getWidth() * 0.5f, key.getHeight() * 0.5f);
+            }
             if (!key.isSpacer()) {
                 mSkin.drawKeyCap(key, canvas);
             }
             final float offset = mSkin.getKeyOffset(key);
             canvas.translate(0.0f, offset);
             onDrawKeyTopVisuals(key, canvas, paint, params);
-            canvas.translate(-keyDrawX, -keyDrawY - offset);
+            canvas.translate(0.0f, -offset);
+            if (scale != 1.0f) {
+                canvas.restore();
+            }
+            canvas.translate(-keyDrawX, -keyDrawY);
             return;
         }
         if (!key.isSpacer()) {

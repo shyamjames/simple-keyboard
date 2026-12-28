@@ -46,7 +46,7 @@ import java.util.Locale;
  * of a row of typebars. Everything is generated from the key geometry, so that it fits any layout,
  * keyboard height and screen density.
  */
-public final class TypewriterSkin {
+public final class TypewriterSkin extends KeyboardSkin {
     private static final int TYPEBAR_COUNT = 17;
     private static final float TYPEBARS_LEFT = 0.20f;
     private static final float TYPEBARS_RIGHT = 0.79f;
@@ -201,6 +201,7 @@ public final class TypewriterSkin {
         return mSoundButtonTouchArea.contains(x, y);
     }
 
+    @Override
     public void setKeyboard(final Keyboard keyboard) {
         mKeyboard = keyboard;
         mCapitalLabels.clear();
@@ -239,11 +240,13 @@ public final class TypewriterSkin {
                 null, Shader.TileMode.CLAMP));
     }
 
+    @Override
     public void onKeyPressed(final Key key) {
         getMotion(key, true /* create */).mStriking = true;
     }
 
     /** Frees the cached bitmaps. They are generated again when needed. */
+    @Override
     public void deallocateMemory() {
         mCaps.evictAll();
         mPlates.evictAll();
@@ -270,6 +273,7 @@ public final class TypewriterSkin {
     }
 
     /** Advances the key movements. Has to be called once at the start of each frame. */
+    @Override
     public void beginFrame() {
         final long now = SystemClock.uptimeMillis();
         // After an idle time, start with the length of a regular frame.
@@ -307,6 +311,7 @@ public final class TypewriterSkin {
     }
 
     /** Returns true if another frame is needed to complete the key movements. */
+    @Override
     public boolean isAnimating() {
         return mAnimating;
     }
@@ -317,11 +322,13 @@ public final class TypewriterSkin {
     }
 
     /** Returns how many pixels the key is currently pushed down. */
+    @Override
     public float getKeyOffset(final Key key) {
         return getDepth(key) * mCapSize * KEY_TRAVEL;
     }
 
     /** Typewriters only have capital letters on their keys. */
+    @Override
     public String getLabel(final Key key, final String label) {
         if (label == null || !mKeyboard.mId.isAlphabetKeyboard()
                 || label.codePointCount(0, label.length()) != 1) {
@@ -346,6 +353,7 @@ public final class TypewriterSkin {
     }
 
     /** Draws everything that is behind the key caps. */
+    @Override
     public void drawBackground(final Canvas canvas) {
         if (mLastRowBottom == 0) {
             return;
@@ -395,6 +403,7 @@ public final class TypewriterSkin {
     }
 
     /** Draws a key cap. The canvas has to be at the top left corner of the key. */
+    @Override
     public void drawKeyCap(final Key key, final Canvas canvas) {
         final float depth = getDepth(key);
         final int height = Math.round(Math.min(mCapSize, key.getHeight()));

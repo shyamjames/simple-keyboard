@@ -141,7 +141,7 @@ public final class KeyboardPreview {
                 return;
             }
             paint.setTextAlign(Paint.Align.CENTER);
-            paint.setTypeface(mSkin == null ? Typeface.DEFAULT : Typeface.SERIF);
+            paint.setTypeface(getSpacebarTypeface());
             paint.setTextSize(getKeyboard().mMostCommonKeyHeight * mSpacebarTextRatio);
             paint.setColor(mSpacebarTextColor);
             paint.setAlpha(mSpacebarTextAlpha);

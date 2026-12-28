@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Shyam James
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+
+<resources>
+    <color name="background_glass_drops">#E4E5E8</color>
+    <color name="popup_background_glass_drops">#F4F5F7</color>
+    <color name="key_text_color_glass_drops">#17191C</color>
+    <color name="key_text_inactive_color_glass_drops">#8C17191C</color>
+    <color name="key_background_pressed_glass_drops">#C6CACF</color>
+
+    <fraction name="glass_top_padding">4%p</fraction>
+    <fraction name="glass_bottom_padding">4%p</fraction>
+    <fraction name="glass_vertical_gap">6%p</fraction>
+    <fraction name="glass_horizontal_gap">1.9%p</fraction>
+
+    <style name="KeyboardTheme.GlassDrops">
+        <item name="inputViewStyle">@style/InputView</item>
+        <item name="keyboardStyle">@style/Keyboard.GlassDrops</item>
+        <item name="keyboardViewStyle">@style/KeyboardView.GlassDrops</item>
+        <item name="mainKeyboardViewStyle">@style/MainKeyboardView.GlassDrops</item>
+        <item name="moreKeysKeyboardStyle">@style/MoreKeysKeyboard.GlassDrops</item>
+        <item name="moreKeysKeyboardViewStyle">@style/MoreKeysKeyboardView.GlassDrops</item>
+        <item name="emojiButtonBackground">@drawable/glass_button</item>
+        <item name="functionalTextColor">@color/key_text_color_glass_drops</item>
+        <item name="popupPanelBackgroundColor">@color/popup_background_glass_drops</item>
+        <item name="keyPressedBackgroundColor">@color/key_background_pressed_glass_drops</item>
+        <item name="keyNormalBackgroundColor">@color/background_glass_drops</item>
+        <item name="glassEdgeColor">#66606A72</item>
+        <item name="glassShineColor">#FFFFFFFF</item>
+    </style>
+    <style
+        name="Keyboard.GlassDrops"
+        parent="Keyboard"
+    >
+        <item name="keyboardTopPadding">@fraction/glass_top_padding</item>
+        <item name="keyboardBottomPadding">@fraction/glass_bottom_padding</item>
+        <item name="verticalGap">@fraction/glass_vertical_gap</item>
+        <item name="horizontalGap">@fraction/glass_horizontal_gap</item>
+    </style>
+    <style
+        name="KeyboardView.GlassDrops"
+        parent="KeyboardView"
+    >
+        <item name="android:background">@color/background_glass_drops</item>
+        <item name="keyboardSkin">glass</item>
+        <item name="keyBackground">@drawable/btn_keyboard_key_popup</item>
+        <item name="keyTypeface">medium</item>
+        <item name="keyLetterHeight">50%</item>
+        <item name="keyIconWidth">62%</item>
+        <item name="keyIconHeight">46%</item>
+        <item name="keyTextColor">@color/key_text_color_glass_drops</item>
+        <item name="keyTextInactivatedColor">@color/key_text_inactive_color_glass_drops</item>
+        <item name="keyHintLetterColor">@color/key_text_inactive_color_glass_drops</item>
+        <item name="keyHintLabelColor">@color/key_text_inactive_color_glass_drops</item>
+        <item name="keyShiftedLetterHintInactivatedColor">@color/key_text_inactive_color_glass_drops</item>
+        <item name="keyShiftedLetterHintActivatedColor">@color/key_text_color_glass_drops</item>
+        <item name="keyPreviewTextColor">@color/key_text_color_glass_drops</item>
+    </style>
+    <style
+        name="MainKeyboardView.GlassDrops"
+        parent="KeyboardView.GlassDrops"
+    >
+        <item name="keyPreviewBackground">@drawable/glass_popup</item>
+        <item name="keyPreviewHeight">@dimen/config_key_preview_height_lxx</item>
+        <item name="keyPreviewWidth">@dimen/config_key_preview_width_lxx</item>
+        <item name="keyPreviewOffset">@dimen/config_key_preview_offset_lxx</item>
+        <item name="keyPreviewDismissAnimator">@anim/key_preview_dismiss_lxx</item>
+        <item name="languageOnSpacebarTextColor">@color/key_text_inactive_color_glass_drops</item>
+    </style>
+    <style
+        name="MoreKeysKeyboard.GlassDrops"
+        parent="Keyboard.GlassDrops"
+    >
+        <item name="keyboardTopPadding">0%p</item>
+        <item name="keyboardBottomPadding">0%p</item>
+        <item name="horizontalGap">0%p</item>
+    </style>
+    <style
+        name="MoreKeysKeyboardView.GlassDrops"
+        parent="KeyboardView.GlassDrops"
+    >
+        <item name="android:background">@drawable/glass_popup</item>
+        <item name="keyboardSkin">none</item>
+        <item name="keyBackground">@drawable/typewriter_popup_key</item>
+        <item name="verticalCorrection">@dimen/config_more_keys_keyboard_vertical_correction</item>
+    </style>
+</resources>

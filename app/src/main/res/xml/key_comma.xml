@@ -47,7 +47,7 @@
                 latin:keyStyle="settingsMoreKeysStyle" />
         </case>
         <case
-            latin:keyboardTheme="Typewriter|TypewriterDark"
+            latin:keyboardTheme="Typewriter|TypewriterDark|GlassDrops|GlassDropsDark"
             latin:passwordInput="false"
         >
             <include

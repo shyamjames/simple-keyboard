@@ -121,6 +121,9 @@ public final class SettingsActivity extends SettingsScreen {
         addRow(about, R.drawable.ic_settings_keyboard, getString(R.string.words_credits),
                 getString(R.string.words_credits_summary),
                 view -> openUrl(R.string.words_credits_url));
+        addRow(about, R.drawable.ic_settings_theme, getString(R.string.glass_credits),
+                getString(R.string.glass_credits_summary),
+                view -> openUrl(R.string.glass_credits_url));
         addNote(getString(R.string.settings_version, ApplicationUtils.getVersionName(this)));
     }
 

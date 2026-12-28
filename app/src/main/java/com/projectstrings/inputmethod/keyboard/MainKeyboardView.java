@@ -45,6 +45,7 @@ import com.projectstrings.inputmethod.keyboard.internal.KeyDrawParams;
 import com.projectstrings.inputmethod.keyboard.internal.KeyPreviewChoreographer;
 import com.projectstrings.inputmethod.keyboard.internal.KeyPreviewDrawParams;
 import com.projectstrings.inputmethod.keyboard.internal.KeyPreviewView;
+import com.projectstrings.inputmethod.keyboard.internal.TypewriterSkin;
 import com.projectstrings.inputmethod.keyboard.internal.TypewriterSounds;
 import com.projectstrings.inputmethod.keyboard.internal.MoreKeySpec;
 import com.projectstrings.inputmethod.keyboard.internal.NonDistinctMultitouchHelper;
@@ -109,6 +110,8 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
     /** Shown on the spacebar if there is only one language, or null. */
     private final String mSpacebarLabel;
 
+    /** The skin if it is the one with the sounds and the button to mute them, or null. */
+    private final TypewriterSkin mTypewriterSkin;
     /** Sounds of the skin, or null if the regular key sounds are used. */
     private final TypewriterSounds mSkinSounds;
     private boolean mIsTouchingSoundButton;
@@ -185,9 +188,10 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
         mLanguageOnSpacebarHorizontalMargin = (int)getResources().getDimension(
                 R.dimen.config_language_on_spacebar_horizontal_margin);
 
-        mSkinSounds = (mSkin == null) ? null : new TypewriterSounds(context);
-        if (mSkin != null) {
-            mSkin.setSoundButtonState(mSkinSounds.isEnabled(), false /* isPressed */);
+        mTypewriterSkin = mSkin instanceof TypewriterSkin ? (TypewriterSkin) mSkin : null;
+        mSkinSounds = (mTypewriterSkin == null) ? null : new TypewriterSounds(context);
+        if (mTypewriterSkin != null) {
+            mTypewriterSkin.setSoundButtonState(mSkinSounds.isEnabled(), false /* isPressed */);
         }
     }
 
@@ -215,10 +219,10 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
 
     /** Handles the touches of the sound button in the free space next to the typebars. */
     private boolean processSoundButtonEvent(final MotionEvent event) {
-        if (mSkin == null) {
+        if (mTypewriterSkin == null) {
             return false;
         }
-        final boolean isInside = mSkin.isInSoundButton(
+        final boolean isInside = mTypewriterSkin.isInSoundButton(
                 event.getX() - getPaddingLeft(), event.getY() - getPaddingTop());
         final int action = event.getActionMasked();
         if (action == MotionEvent.ACTION_DOWN) {
@@ -233,7 +237,7 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
             mSkinSounds.toggle();
             AudioAndHapticFeedbackManager.getInstance().performHapticFeedback(this);
         }
-        mSkin.setSoundButtonState(mSkinSounds.isEnabled(), isInside && !isFinished);
+        mTypewriterSkin.setSoundButtonState(mSkinSounds.isEnabled(), isInside && !isFinished);
         mIsTouchingSoundButton = !isFinished;
         invalidateAllKeys();
         return true;
@@ -668,7 +672,7 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
 
     private void setSpacebarTextStyle(final Paint paint) {
         paint.setTextAlign(Align.CENTER);
-        paint.setTypeface(mSkin == null ? Typeface.DEFAULT : Typeface.SERIF);
+        paint.setTypeface(getSpacebarTypeface());
         paint.setTextSize(mLanguageOnSpacebarTextSize);
     }
 

@@ -46,6 +46,8 @@ public final class SuggestionController implements SuggestionBarView.OnSuggestio
     public interface Host {
         void commitSuggestion(int lengthToReplace, String text);
         void onSuggestionPressed();
+        void launchSettings();
+        void launchAppearanceSettings();
     }
 
     private static final String TAG = SuggestionController.class.getSimpleName();
@@ -230,6 +232,18 @@ public final class SuggestionController implements SuggestionBarView.OnSuggestio
         clearMark();
         mHasAddedSpace = addsSpace;
         mMarkedPosition = mConnection.getExpectedSelectionEnd();
+    }
+
+    @Override
+    public void onSettingsClick() {
+        mHost.onSuggestionPressed();
+        mHost.launchSettings();
+    }
+
+    @Override
+    public void onAppearanceClick() {
+        mHost.onSuggestionPressed();
+        mHost.launchAppearanceSettings();
     }
 
     private void keep(final String word) {

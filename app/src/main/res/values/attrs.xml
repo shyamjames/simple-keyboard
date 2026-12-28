@@ -38,6 +38,9 @@
         <attr name="keyNormalBackgroundColor" format="color" />
         <!-- Background of the buttons in the bar of the emoji panel, none if it isn't set. -->
         <attr name="emojiButtonBackground" format="reference" />
+        <!-- Outline and inner outline of the popups of the glass themes. -->
+        <attr name="glassEdgeColor" format="color" />
+        <attr name="glassShineColor" format="color" />
         <!-- Colors of the keys of the iOS style themes. -->
         <attr name="iosKeyColor" format="color" />
         <attr name="iosKeyShadowColor" format="color" />
@@ -80,6 +83,8 @@
             <enum name="none" value="0" />
             <enum name="typewriter" value="1" />
             <enum name="typewriterDark" value="2" />
+            <enum name="glass" value="3" />
+            <enum name="glassDark" value="4" />
         </attr>
     </declare-styleable>
 
@@ -277,6 +282,7 @@
             <enum name="italic" value="2" />
             <enum name="boldItalic" value="3" />
             <enum name="serif" value="4" />
+            <enum name="medium" value="5" />
         </attr>
         <attr name="keyIconWidth" format="fraction" />
         <attr name="keyIconHeight" format="fraction" />
@@ -357,6 +363,8 @@
             <enum name="TypewriterDark" value="8" />
             <enum name="Ios" value="9" />
             <enum name="IosDark" value="10" />
+            <enum name="GlassDrops" value="11" />
+            <enum name="GlassDropsDark" value="12" />
         </attr>
         <!-- This should be aligned with
              {@link com.projectstrings.inputmethod.keyboard.KeyboardId#MODE_TEXT} etc. -->

@@ -28,6 +28,7 @@ import com.projectstrings.inputmethod.latin.utils.ResourceUtils;
 public final class KeyVisualAttributes {
     // This should be aligned with the keyTypeface attribute in attrs.xml.
     private static final int TYPEFACE_SERIF = 4;
+    private static final int TYPEFACE_MEDIUM = 5;
 
     public final Typeface mTypeface;
 
@@ -106,8 +107,13 @@ public final class KeyVisualAttributes {
         if (keyAttr.hasValue(R.styleable.Keyboard_Key_keyTypeface)) {
             final int typeface = keyAttr.getInt(
                     R.styleable.Keyboard_Key_keyTypeface, Typeface.NORMAL);
-            mTypeface = (typeface == TYPEFACE_SERIF)
-                    ? Typeface.SERIF : Typeface.defaultFromStyle(typeface);
+            if (typeface == TYPEFACE_SERIF) {
+                mTypeface = Typeface.SERIF;
+            } else if (typeface == TYPEFACE_MEDIUM) {
+                mTypeface = Typeface.create("sans-serif-medium", Typeface.NORMAL);
+            } else {
+                mTypeface = Typeface.defaultFromStyle(typeface);
+            }
         } else {
             mTypeface = null;
         }

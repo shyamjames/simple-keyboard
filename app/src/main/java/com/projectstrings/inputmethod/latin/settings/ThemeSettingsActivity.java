@@ -37,6 +37,9 @@ import java.util.List;
 public final class ThemeSettingsActivity extends SettingsScreen {
     /** Themes that belong together: name, first theme and its name, second theme and its name. */
     private static final int[][] FAMILIES = {
+        {R.string.settings_theme_family_glass_drops,
+            KeyboardTheme.THEME_ID_GLASS_DROPS, R.string.settings_theme_light,
+            KeyboardTheme.THEME_ID_GLASS_DROPS_DARK, R.string.settings_theme_dark},
         {R.string.settings_theme_family_typewriter,
             KeyboardTheme.THEME_ID_TYPEWRITER, R.string.settings_theme_light,
             KeyboardTheme.THEME_ID_TYPEWRITER_DARK, R.string.settings_theme_dark},

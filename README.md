@@ -37,3 +37,5 @@ The emoji list is created by `tools/emoji_list.py` from the [Unicode emoji data]
 The words of the emoji search are created by `tools/emoji_keywords.py` from [Unicode CLDR](https://github.com/unicode-org/cldr-json), © 2015-2024 Unicode, Inc., under the [Unicode License](licenses/UNICODE-LICENSE.txt).
 
 The words of the suggestion bar are created by `tools/word_list.py` from the English word list of the [AOSP LatinIME keyboard](https://android.googlesource.com/platform/packages/inputmethods/LatinIME/), under the [Apache License 2.0](licenses/AOSP-LATINIME-NOTICE.txt).
+
+The shape and light of the Glass Drops keys are based on [rust-glass](https://github.com/MasterKPG/rust-glass) by Mohammad Amara, under the [MIT License](licenses/RUST-GLASS-MIT.txt).

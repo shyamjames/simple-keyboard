@@ -887,6 +887,10 @@ public class Key implements Comparable<Key> {
      * @return the background drawable of the key.
      * @see android.graphics.drawable.StateListDrawable#setState(int[])
      */
+    public final boolean isFunctionalKey() {
+        return mBackgroundType == BACKGROUND_TYPE_FUNCTIONAL;
+    }
+
     public final boolean isActionKey() {
         return mBackgroundType == BACKGROUND_TYPE_ACTION;
     }

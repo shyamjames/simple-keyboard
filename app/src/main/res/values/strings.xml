@@ -91,6 +91,8 @@
     <string name="keyboard_theme_light" translatable="false">Material Light</string>
     <string name="keyboard_theme_typewriter" translatable="false">Typewriter</string>
     <string name="keyboard_theme_typewriter_dark" translatable="false">Typewriter Dark</string>
+    <string name="keyboard_theme_glass_drops" translatable="false">Glass Drops</string>
+    <string name="keyboard_theme_glass_drops_dark" translatable="false">Glass Drops Dark</string>
     <string name="keyboard_theme_ios" translatable="false">iOS Style</string>
     <string name="keyboard_theme_ios_dark" translatable="false">iOS Style Dark</string>
     <!-- Key labels of the iOS style themes -->
@@ -142,6 +144,10 @@
     <string name="privacy_policy">Privacy Policy</string>
     <string name="license">License</string>
 
+    <!-- Icons in the suggestion bar -->
+    <string name="toolbar_settings">Keyboard settings</string>
+    <string name="toolbar_appearance">Keyboard appearance</string>
+
     <!-- Word suggestions -->
     <string name="settings_group_suggestions">Suggestions</string>
     <string name="show_suggestions">Suggest words</string>
@@ -161,6 +167,9 @@
     <!-- Emoji search -->
     <string name="emoji_search_hint">Search emoji</string>
     <string name="emoji_search_empty">No emoji found</string>
+    <string name="glass_credits" translatable="false">Glass Drops light</string>
+    <string name="glass_credits_summary" translatable="false">Based on rust-glass, © 2026 Mohammad Amara. MIT License</string>
+    <string name="glass_credits_url" translatable="false">https://github.com/MasterKPG/rust-glass</string>
     <string name="emoji_credits" translatable="false">Emoji names</string>
     <string name="emoji_credits_summary" translatable="false">Unicode CLDR, © 2015-2024 Unicode, Inc.</string>
     <string name="emoji_credits_url" translatable="false">https://www.unicode.org/license.txt</string>
@@ -202,6 +211,7 @@
     <string name="settings_theme_plain">Without borders</string>
     <string name="settings_theme_border">With borders</string>
     <string name="settings_theme_family_typewriter" translatable="false">Typewriter</string>
+    <string name="settings_theme_family_glass_drops" translatable="false">Glass Drops</string>
     <string name="settings_theme_family_ios" translatable="false">iOS Style</string>
     <string name="settings_theme_family_material" translatable="false">Material</string>
     <string name="settings_theme_family_material_border">Material with borders</string>

@@ -29,6 +29,8 @@ import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.view.Gravity;
 import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -36,10 +38,15 @@ import com.projectstrings.inputmethod.R;
 
 import java.util.List;
 
-/** The strip above the keyboard with up to three words. The best one is in the middle. */
-public final class SuggestionBarView extends LinearLayout {
+/**
+ * The strip above the keyboard with up to three words. The best one is in the middle. While there
+ * are no words, it has icons that lead to the settings.
+ */
+public final class SuggestionBarView extends FrameLayout {
     interface OnSuggestionListener {
         void onSuggestionClick(int index);
+        void onSettingsClick();
+        void onAppearanceClick();
     }
 
     private static final int HEIGHT_DP = 42;
@@ -47,11 +54,16 @@ public final class SuggestionBarView extends LinearLayout {
     private static final int DIVIDER_HEIGHT_DP = 20;
     private static final int DIVIDER_ALPHA = 60;
     private static final int TEXT_SIZE_SP = 17;
+    private static final int ICON_WIDTH_DP = 52;
+    private static final int ICON_SIZE_DP = 23;
+    private static final int ICONS_MARGIN_DP = 6;
     /** The place of every suggestion, from the best one to the last one. */
     private static final int[] PLACES = { 1, 0, 2 };
 
     private final TextView[] mWordViews = new TextView[PLACES.length];
     private final View[] mDividers = new View[PLACES.length - 1];
+    private final LinearLayout mWordsView;
+    private final LinearLayout mIconsView;
     private final int mHeight;
     private OnSuggestionListener mListener;
 
@@ -60,7 +72,14 @@ public final class SuggestionBarView extends LinearLayout {
         final float density = getResources().getDisplayMetrics().density;
         mHeight = Math.round(density * (getResources().getConfiguration().orientation
                 == Configuration.ORIENTATION_LANDSCAPE ? HEIGHT_LANDSCAPE_DP : HEIGHT_DP));
-        setGravity(Gravity.CENTER_VERTICAL);
+        mWordsView = new LinearLayout(context);
+        mWordsView.setGravity(Gravity.CENTER_VERTICAL);
+        addView(mWordsView);
+        mIconsView = new LinearLayout(context);
+        final LayoutParams iconsParams =
+                new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.MATCH_PARENT);
+        iconsParams.leftMargin = Math.round(ICONS_MARGIN_DP * density);
+        addView(mIconsView, iconsParams);
         // Touches between the words must not reach the app.
         setClickable(true);
         setSoundEffectsEnabled(false);
@@ -76,7 +95,7 @@ public final class SuggestionBarView extends LinearLayout {
                 final View divider = new View(context);
                 divider.setBackgroundColor(Color.argb(DIVIDER_ALPHA, Color.red(textColor),
                         Color.green(textColor), Color.blue(textColor)));
-                addView(divider, new LayoutParams(Math.max(1, Math.round(density)),
+                mWordsView.addView(divider, new LinearLayout.LayoutParams(Math.max(1, Math.round(density)),
                         Math.round(DIVIDER_HEIGHT_DP * density)));
                 mDividers[place - 1] = divider;
             }
@@ -89,14 +108,35 @@ public final class SuggestionBarView extends LinearLayout {
             view.setPadding(padding, 0, padding, 0);
             view.setBackground(createBackground(pressedColor, 8 * density));
             view.setSoundEffectsEnabled(false);
-            addView(view, new LayoutParams(0, LayoutParams.MATCH_PARENT, 1));
+            mWordsView.addView(view,
+                    new LinearLayout.LayoutParams(0, LayoutParams.MATCH_PARENT, 1));
             mWordViews[place] = view;
         }
         for (int i = 0; i < PLACES.length; i++) {
             final int index = i;
             mWordViews[PLACES[i]].setOnClickListener(view -> mListener.onSuggestionClick(index));
         }
+        addIcon(R.drawable.sym_keyboard_settings, R.string.toolbar_settings, pressedColor, density,
+                view -> mListener.onSettingsClick());
+        addIcon(R.drawable.sym_keyboard_appearance, R.string.toolbar_appearance, pressedColor,
+                density, view -> mListener.onAppearanceClick());
         showWords(null, false);
+    }
+
+    private void addIcon(final int icon, final int description, final int pressedColor,
+            final float density, final OnClickListener listener) {
+        final ImageView view = new ImageView(getContext());
+        view.setImageResource(icon);
+        view.setContentDescription(getResources().getString(description));
+        view.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        final int horizontalPadding = Math.round((ICON_WIDTH_DP - ICON_SIZE_DP) * density / 2);
+        final int verticalPadding = Math.round((mHeight - ICON_SIZE_DP * density) / 2);
+        view.setPadding(horizontalPadding, verticalPadding, horizontalPadding, verticalPadding);
+        view.setBackground(createBackground(pressedColor, 8 * density));
+        view.setSoundEffectsEnabled(false);
+        view.setOnClickListener(listener);
+        mIconsView.addView(view, new LinearLayout.LayoutParams(
+                Math.round(ICON_WIDTH_DP * density), LayoutParams.MATCH_PARENT));
     }
 
     private static Drawable createBackground(final int pressedColor, final float radius) {
@@ -121,7 +161,7 @@ public final class SuggestionBarView extends LinearLayout {
     }
 
     /**
-     * @param words the best one first, or null for an empty bar.
+     * @param words the best one first, or null to show the icons.
      * @param isFirstAutomatic whether the space key puts in the first word.
      */
     void showWords(final List<String> words, final boolean isFirstAutomatic) {
@@ -132,6 +172,7 @@ public final class SuggestionBarView extends LinearLayout {
             view.setVisibility(i < count ? VISIBLE : INVISIBLE);
             view.getPaint().setFakeBoldText(i == 0 && isFirstAutomatic);
         }
+        mIconsView.setVisibility(count == 0 ? VISIBLE : GONE);
         mDividers[0].setVisibility(count > 1 ? VISIBLE : INVISIBLE);
         mDividers[1].setVisibility(count > 2 ? VISIBLE : INVISIBLE);
     }

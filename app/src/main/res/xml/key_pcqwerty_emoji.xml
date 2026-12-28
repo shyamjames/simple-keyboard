@@ -21,7 +21,7 @@
     <!-- The PC layout has a gap here in the themes without an emoji key. -->
     <switch>
         <case
-            latin:keyboardTheme="Typewriter|TypewriterDark"
+            latin:keyboardTheme="Typewriter|TypewriterDark|GlassDrops|GlassDropsDark"
             latin:passwordInput="false"
         >
             <include

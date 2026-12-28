@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Shyam James
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+
+<resources>
+    <color name="background_glass_drops_dark">#1B1D21</color>
+    <color name="popup_background_glass_drops_dark">#34383E</color>
+    <color name="key_text_color_glass_drops_dark">#F2F4F7</color>
+    <color name="key_text_inactive_color_glass_drops_dark">#99F2F4F7</color>
+    <color name="key_background_pressed_glass_drops_dark">#5A616B</color>
+
+    <!-- Only the colors differ from the light one. -->
+    <style name="KeyboardTheme.GlassDropsDark" parent="KeyboardTheme.GlassDrops">
+        <item name="keyboardViewStyle">@style/KeyboardView.GlassDropsDark</item>
+        <item name="mainKeyboardViewStyle">@style/MainKeyboardView.GlassDropsDark</item>
+        <item name="moreKeysKeyboardViewStyle">@style/MoreKeysKeyboardView.GlassDropsDark</item>
+        <item name="functionalTextColor">@color/key_text_color_glass_drops_dark</item>
+        <item name="popupPanelBackgroundColor">@color/popup_background_glass_drops_dark</item>
+        <item name="keyPressedBackgroundColor">@color/key_background_pressed_glass_drops_dark</item>
+        <item name="keyNormalBackgroundColor">@color/background_glass_drops_dark</item>
+        <item name="glassEdgeColor">#99000000</item>
+        <item name="glassShineColor">#73E3ECF5</item>
+    </style>
+    <style
+        name="KeyboardView.GlassDropsDark"
+        parent="KeyboardView.GlassDrops"
+    >
+        <item name="android:background">@color/background_glass_drops_dark</item>
+        <item name="keyboardSkin">glassDark</item>
+        <item name="keyTextColor">@color/key_text_color_glass_drops_dark</item>
+        <item name="keyTextInactivatedColor">@color/key_text_inactive_color_glass_drops_dark</item>
+        <item name="keyHintLetterColor">@color/key_text_inactive_color_glass_drops_dark</item>
+        <item name="keyHintLabelColor">@color/key_text_inactive_color_glass_drops_dark</item>
+        <item name="keyShiftedLetterHintInactivatedColor">@color/key_text_inactive_color_glass_drops_dark</item>
+        <item name="keyShiftedLetterHintActivatedColor">@color/key_text_color_glass_drops_dark</item>
+        <item name="keyPreviewTextColor">@color/key_text_color_glass_drops_dark</item>
+    </style>
+    <style
+        name="MainKeyboardView.GlassDropsDark"
+        parent="MainKeyboardView.GlassDrops"
+    >
+        <item name="android:background">@color/background_glass_drops_dark</item>
+        <item name="keyboardSkin">glassDark</item>
+        <item name="keyTextColor">@color/key_text_color_glass_drops_dark</item>
+        <item name="keyTextInactivatedColor">@color/key_text_inactive_color_glass_drops_dark</item>
+        <item name="keyHintLetterColor">@color/key_text_inactive_color_glass_drops_dark</item>
+        <item name="keyHintLabelColor">@color/key_text_inactive_color_glass_drops_dark</item>
+        <item name="keyShiftedLetterHintInactivatedColor">@color/key_text_inactive_color_glass_drops_dark</item>
+        <item name="keyShiftedLetterHintActivatedColor">@color/key_text_color_glass_drops_dark</item>
+        <item name="keyPreviewTextColor">@color/key_text_color_glass_drops_dark</item>
+        <item name="languageOnSpacebarTextColor">@color/key_text_inactive_color_glass_drops_dark</item>
+    </style>
+    <style
+        name="MoreKeysKeyboardView.GlassDropsDark"
+        parent="MoreKeysKeyboardView.GlassDrops"
+    >
+        <item name="keyTextColor">@color/key_text_color_glass_drops_dark</item>
+        <item name="keyTextInactivatedColor">@color/key_text_inactive_color_glass_drops_dark</item>
+        <item name="keyHintLetterColor">@color/key_text_inactive_color_glass_drops_dark</item>
+        <item name="keyHintLabelColor">@color/key_text_inactive_color_glass_drops_dark</item>
+        <item name="keyShiftedLetterHintInactivatedColor">@color/key_text_inactive_color_glass_drops_dark</item>
+        <item name="keyShiftedLetterHintActivatedColor">@color/key_text_color_glass_drops_dark</item>
+        <item name="keyPreviewTextColor">@color/key_text_color_glass_drops_dark</item>
+    </style>
+</resources>

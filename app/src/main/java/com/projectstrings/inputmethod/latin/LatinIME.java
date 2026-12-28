@@ -68,6 +68,7 @@ import com.projectstrings.inputmethod.latin.common.Constants;
 import com.projectstrings.inputmethod.latin.common.StringUtils;
 import com.projectstrings.inputmethod.latin.define.DebugFlags;
 import com.projectstrings.inputmethod.latin.inputlogic.InputLogic;
+import com.projectstrings.inputmethod.latin.settings.AppearanceSettingsActivity;
 import com.projectstrings.inputmethod.latin.settings.Settings;
 import com.projectstrings.inputmethod.latin.settings.SettingsActivity;
 import com.projectstrings.inputmethod.latin.settings.SettingsValues;
@@ -1034,14 +1035,24 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
         }
     };
 
+    @Override
     public void launchSettings() {
+        launchSettings(SettingsActivity.class);
+    }
+
+    @Override
+    public void launchAppearanceSettings() {
+        launchSettings(AppearanceSettingsActivity.class);
+    }
+
+    private void launchSettings(final Class<?> activity) {
         requestHideSelf(0);
         final MainKeyboardView mainKeyboardView = mKeyboardSwitcher.getMainKeyboardView();
         if (mainKeyboardView != null) {
             mainKeyboardView.closing();
         }
         final Intent intent = new Intent();
-        intent.setClass(LatinIME.this, SettingsActivity.class);
+        intent.setClass(LatinIME.this, activity);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK
                 | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED
                 | Intent.FLAG_ACTIVITY_CLEAR_TOP);

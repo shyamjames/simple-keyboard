@@ -43,6 +43,8 @@ public final class KeyboardTheme {
     public static final int THEME_ID_TYPEWRITER_DARK = 8;
     public static final int THEME_ID_IOS = 9;
     public static final int THEME_ID_IOS_DARK = 10;
+    public static final int THEME_ID_GLASS_DROPS = 11;
+    public static final int THEME_ID_GLASS_DROPS_DARK = 12;
     public static final int DEFAULT_THEME_ID = THEME_ID_SYSTEM;
 
     /* package private for testing */
@@ -57,6 +59,8 @@ public final class KeyboardTheme {
         new KeyboardTheme(THEME_ID_TYPEWRITER_DARK, "TypewriterDark", R.style.KeyboardTheme_TypewriterDark, false),
         new KeyboardTheme(THEME_ID_IOS, "Ios", R.style.KeyboardTheme_Ios, false),
         new KeyboardTheme(THEME_ID_IOS_DARK, "IosDark", R.style.KeyboardTheme_IosDark, false),
+        new KeyboardTheme(THEME_ID_GLASS_DROPS, "GlassDrops", R.style.KeyboardTheme_GlassDrops, false),
+        new KeyboardTheme(THEME_ID_GLASS_DROPS_DARK, "GlassDropsDark", R.style.KeyboardTheme_GlassDropsDark, false),
     };
 
     public final int mThemeId;
