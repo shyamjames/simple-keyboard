@@ -91,6 +91,17 @@
     <string name="keyboard_theme_light" translatable="false">Material Light</string>
     <string name="keyboard_theme_typewriter" translatable="false">Typewriter</string>
     <string name="keyboard_theme_typewriter_dark" translatable="false">Typewriter Dark</string>
+    <string name="keyboard_theme_ios" translatable="false">iOS Style</string>
+    <string name="keyboard_theme_ios_dark" translatable="false">iOS Style Dark</string>
+    <!-- Key labels of the iOS style themes -->
+    <string name="ios_key_space" translatable="false">space</string>
+    <string name="ios_key_return" translatable="false">return</string>
+    <string name="ios_key_go" translatable="false">go</string>
+    <string name="ios_key_next" translatable="false">next</string>
+    <string name="ios_key_previous" translatable="false">previous</string>
+    <string name="ios_key_done" translatable="false">done</string>
+    <string name="ios_key_send" translatable="false">send</string>
+    <string name="ios_key_search" translatable="false">search</string>
     <string name="keyboard_theme_system" translatable="false">System Default</string>
     <string name="keyboard_theme_system_border" translatable="false">System Default Border</string>
 
@@ -130,4 +141,69 @@
     <string name="change_keyboard">Change keyboard</string>
     <string name="privacy_policy">Privacy Policy</string>
     <string name="license">License</string>
+
+    <!-- Word suggestions -->
+    <string name="settings_group_suggestions">Suggestions</string>
+    <string name="show_suggestions">Suggest words</string>
+    <string name="show_suggestions_summary">Shows words above the keyboard while you type in English</string>
+    <string name="auto_correct">Autocorrect</string>
+    <string name="auto_correct_summary">Fixes mistyped words when you press space. Backspace brings your word back.</string>
+    <string name="learn_words">Learn new words</string>
+    <string name="learn_words_summary">Suggests words that you typed at least twice. They stay on this device.</string>
+    <string name="forget_words">Forget learned words</string>
+    <string name="forget_words_message">The words you taught the keyboard won’t be suggested anymore.</string>
+    <string name="forget_words_confirm">Forget</string>
+    <string name="forget_words_none">There are no learned words</string>
+    <string name="words_credits" translatable="false">Word list</string>
+    <string name="words_credits_summary" translatable="false">Android Open Source Project, changed. Apache License 2.0</string>
+    <string name="words_credits_url" translatable="false">https://android.googlesource.com/platform/packages/inputmethods/LatinIME/</string>
+
+    <!-- Emoji search -->
+    <string name="emoji_search_hint">Search emoji</string>
+    <string name="emoji_search_empty">No emoji found</string>
+    <string name="emoji_credits" translatable="false">Emoji names</string>
+    <string name="emoji_credits_summary" translatable="false">Unicode CLDR, © 2015-2024 Unicode, Inc.</string>
+    <string name="emoji_credits_url" translatable="false">https://www.unicode.org/license.txt</string>
+
+    <!-- Settings screens -->
+    <string name="settings_back">Back</string>
+    <string name="settings_setup_enable_title">Turn on Project Strings</string>
+    <string name="settings_setup_enable_text">Switch it on in the list of keyboards, then come back here.</string>
+    <string name="settings_setup_enable_button">Open keyboard list</string>
+    <string name="settings_setup_select_title">Choose Project Strings</string>
+    <string name="settings_setup_select_text">It\'s turned on, but you\'re still using another keyboard.</string>
+    <string name="settings_setup_select_button">Choose keyboard</string>
+    <string name="settings_change_theme">Change theme</string>
+    <string name="settings_try_keyboard">Tap here to try your keyboard</string>
+    <string name="settings_preferences_summary">Suggestions, number row, swipe gestures</string>
+    <string name="settings_key_press_summary">Vibration, sound, popup, long press</string>
+    <string name="settings_appearance_summary">Theme, height, color</string>
+    <string name="settings_about">About</string>
+    <string name="settings_version">Version <xliff:g id="VERSION" example="6.11">%s</xliff:g></string>
+    <string name="settings_group_typing">Typing</string>
+    <string name="settings_group_keys">Keys</string>
+    <string name="settings_group_gestures">Swipe gestures</string>
+    <string name="settings_group_physical">Physical keyboard</string>
+    <string name="settings_group_feedback">Feedback</string>
+    <string name="settings_group_size">Size</string>
+    <string name="settings_group_color">Color</string>
+    <string name="settings_group_layouts">Layouts</string>
+    <string name="settings_color_unavailable">The colors of this theme can\'t be changed. All four Material themes let you pick one.</string>
+    <string name="settings_color_default">Default color</string>
+    <string name="settings_color_custom">Custom color</string>
+    <string name="settings_color_option">Color <xliff:g id="COLOR" example="#ECEFF1">%s</xliff:g></string>
+    <string name="settings_color_red">Red</string>
+    <string name="settings_color_green">Green</string>
+    <string name="settings_color_blue">Blue</string>
+    <string name="settings_search_languages">Search languages</string>
+    <string name="settings_no_languages_found">No language found</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_theme_plain">Without borders</string>
+    <string name="settings_theme_border">With borders</string>
+    <string name="settings_theme_family_typewriter" translatable="false">Typewriter</string>
+    <string name="settings_theme_family_ios" translatable="false">iOS Style</string>
+    <string name="settings_theme_family_material" translatable="false">Material</string>
+    <string name="settings_theme_family_material_border">Material with borders</string>
+    <string name="settings_theme_family_system">Follows your phone</string>
 </resources>

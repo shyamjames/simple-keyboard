@@ -32,6 +32,8 @@ public final class KeyPreviewDrawParams {
     public final int mPreviewHeight;
     public final int mMinPreviewWidth;
     public final int mPreviewBackgroundResId;
+    /** Color of the balloon that grows out of the key, or 0 to use the background above. */
+    public final int mBalloonColor;
     private final int mDismissAnimatorResId;
     private int mLingerTimeout;
     private boolean mShowPopup = true;
@@ -70,6 +72,8 @@ public final class KeyPreviewDrawParams {
                 R.styleable.MainKeyboardView_keyPreviewWidth, 0);
         mPreviewBackgroundResId = mainKeyboardViewAttr.getResourceId(
                 R.styleable.MainKeyboardView_keyPreviewBackground, 0);
+        mBalloonColor = mainKeyboardViewAttr.getColor(
+                R.styleable.MainKeyboardView_keyPreviewBalloonColor, 0);
         mLingerTimeout = mainKeyboardViewAttr.getInt(
                 R.styleable.MainKeyboardView_keyPreviewLingerTimeout, 0);
         mDismissAnimatorResId = mainKeyboardViewAttr.getResourceId(
@@ -96,6 +100,13 @@ public final class KeyPreviewDrawParams {
         // The distance between the top edge of the parent key and the bottom of the visible part
         // of the key preview background.
         setVisibleOffset(mPreviewOffset - previewTextView.getPaddingBottom());
+    }
+
+    /** Sets the geometry of a balloon with the specified head above the key. */
+    public void setBalloonGeometry(final int headWidth, final int headHeight, final int neckHeight) {
+        mVisibleWidth = headWidth;
+        mVisibleHeight = headHeight;
+        setVisibleOffset(-neckHeight);
     }
 
     public int getVisibleWidth() {

@@ -67,6 +67,11 @@ public class KeyboardView extends View {
     private static final int SKIN_TYPEWRITER_DARK = 2;
     /** Draws the keyboard instead of the background drawables, or null. */
     protected final TypewriterSkin mSkin;
+    private final boolean mShowKeyHintLetters;
+    /** Label color of the pressed key, or 0 if it is the regular one. */
+    private final int mKeyPressedTextColor;
+    /** Label color of the enter key when it performs an action, or 0 if it is the regular one. */
+    private final int mActionKeyTextColor;
 
     // The maximum key label width in the proportion to the key width.
     private static final float MAX_LABEL_RATIO = 0.90f;
@@ -119,6 +124,13 @@ public class KeyboardView extends View {
         final int skin = keyboardViewAttr.getInt(R.styleable.KeyboardView_keyboardSkin, 0);
         mSkin = (skin == SKIN_TYPEWRITER || skin == SKIN_TYPEWRITER_DARK)
                 ? new TypewriterSkin(context, skin == SKIN_TYPEWRITER_DARK) : null;
+        // Hint letters in the corner don't fit on the round keys of a skin.
+        mShowKeyHintLetters = mSkin == null && keyboardViewAttr.getBoolean(
+                R.styleable.KeyboardView_showKeyHintLetters, true);
+        mKeyPressedTextColor = keyboardViewAttr.getColor(
+                R.styleable.KeyboardView_keyPressedTextColor, 0);
+        mActionKeyTextColor = keyboardViewAttr.getColor(
+                R.styleable.KeyboardView_actionKeyTextColor, 0);
         keyboardViewAttr.recycle();
 
         final TypedArray keyAttr = context.obtainStyledAttributes(attrs,
@@ -352,6 +364,16 @@ public class KeyboardView extends View {
         canvas.translate(-bgX, -bgY);
     }
 
+    private int selectTextColor(final Key key, final KeyDrawParams params) {
+        if (mKeyPressedTextColor != 0 && key.isPressed()) {
+            return mKeyPressedTextColor;
+        }
+        if (mActionKeyTextColor != 0 && key.isActionKey()) {
+            return mActionKeyTextColor;
+        }
+        return key.selectTextColor(params);
+    }
+
     // Draw key top visuals.
     protected void onDrawKeyTopVisuals(final Key key, final Canvas canvas,
             final Paint paint, final KeyDrawParams params) {
@@ -397,7 +419,7 @@ public class KeyboardView extends View {
                 }
             }
 
-            paint.setColor(key.selectTextColor(params));
+            paint.setColor(selectTextColor(key, params));
             // Set a drop shadow for the text if the shadow radius is positive value.
             if (mKeyTextShadowRadius > 0.0f) {
                 paint.setShadowLayer(mKeyTextShadowRadius, 0.0f, 0.0f, params.mTextShadowColor);
@@ -414,8 +436,7 @@ public class KeyboardView extends View {
 
         // Draw hint label.
         final String hintLabel = key.getHintLabel();
-        // Hint letters in the corner don't fit on the round keys of a skin.
-        if (hintLabel != null && (mSkin == null || key.hasHintLabel())) {
+        if (hintLabel != null && (mShowKeyHintLetters || key.hasHintLabel())) {
             paint.setTextSize(key.selectHintTextSize(params));
             paint.setColor(key.selectHintTextColor(params));
             // TODO: Should add a way to specify type face for hint letters

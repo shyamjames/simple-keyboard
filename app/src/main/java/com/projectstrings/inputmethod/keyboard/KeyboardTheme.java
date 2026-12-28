@@ -41,6 +41,8 @@ public final class KeyboardTheme {
     public static final int THEME_ID_SYSTEM_BORDER = 6;
     public static final int THEME_ID_TYPEWRITER = 7;
     public static final int THEME_ID_TYPEWRITER_DARK = 8;
+    public static final int THEME_ID_IOS = 9;
+    public static final int THEME_ID_IOS_DARK = 10;
     public static final int DEFAULT_THEME_ID = THEME_ID_SYSTEM;
 
     /* package private for testing */
@@ -53,6 +55,8 @@ public final class KeyboardTheme {
         new KeyboardTheme(THEME_ID_DARK_BORDER, "LXXDarkBorder", R.style.KeyboardTheme_LXX_Dark_Border, true),
         new KeyboardTheme(THEME_ID_TYPEWRITER, "Typewriter", R.style.KeyboardTheme_Typewriter, false),
         new KeyboardTheme(THEME_ID_TYPEWRITER_DARK, "TypewriterDark", R.style.KeyboardTheme_TypewriterDark, false),
+        new KeyboardTheme(THEME_ID_IOS, "Ios", R.style.KeyboardTheme_Ios, false),
+        new KeyboardTheme(THEME_ID_IOS_DARK, "IosDark", R.style.KeyboardTheme_IosDark, false),
     };
 
     public final int mThemeId;
@@ -71,6 +75,10 @@ public final class KeyboardTheme {
         mThemeName = themeName;
         mStyleId = styleId;
         mCustomColorSupport = customColorSupport;
+    }
+
+    public boolean isIosStyle() {
+        return mThemeId == THEME_ID_IOS || mThemeId == THEME_ID_IOS_DARK;
     }
 
     @Override

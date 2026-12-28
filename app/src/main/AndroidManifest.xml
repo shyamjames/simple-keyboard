@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Copyright (C) 2012 The Android Open Source Project
+     Modified by Shyam James, 2026
 
      Licensed under the Apache License, Version 2.0 (the "License");
      you may not use this file except in compliance with the License.
@@ -44,12 +45,55 @@
             android:name=".latin.settings.SettingsActivity"
             android:label="@string/english_ime_name"
             android:exported="true"
-            android:theme="@style/platformSettingsTheme">
+            android:theme="@style/SettingsTheme"
+            android:windowSoftInputMode="stateHidden|adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".latin.settings.PreferencesSettingsActivity"
+            android:label="@string/settings_screen_preferences"
+            android:exported="false"
+            android:theme="@style/SettingsTheme"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
+        <activity
+            android:name=".latin.settings.KeyPressSettingsActivity"
+            android:label="@string/settings_screen_key_press"
+            android:exported="false"
+            android:theme="@style/SettingsTheme"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
+        <activity
+            android:name=".latin.settings.AppearanceSettingsActivity"
+            android:label="@string/settings_screen_appearance"
+            android:exported="false"
+            android:theme="@style/SettingsTheme"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
+        <activity
+            android:name=".latin.settings.ThemeSettingsActivity"
+            android:label="@string/settings_screen_theme"
+            android:exported="false"
+            android:theme="@style/SettingsTheme"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
+        <activity
+            android:name=".latin.settings.LanguagesSettingsActivity"
+            android:label="@string/select_language"
+            android:exported="false"
+            android:theme="@style/SettingsTheme"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
+        <activity
+            android:name=".latin.settings.AddLanguageActivity"
+            android:label="@string/add_language"
+            android:exported="false"
+            android:theme="@style/SettingsTheme"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
+        <activity
+            android:name=".latin.settings.SingleLanguageSettingsActivity"
+            android:label="@string/select_language"
+            android:exported="false"
+            android:theme="@style/SettingsTheme"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
 
         <receiver
             android:name=".latin.SystemBroadcastReceiver"

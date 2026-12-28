@@ -30,6 +30,8 @@
         <item>@string/keyboard_theme_dark_border</item>
         <item>@string/keyboard_theme_typewriter</item>
         <item>@string/keyboard_theme_typewriter_dark</item>
+        <item>@string/keyboard_theme_ios</item>
+        <item>@string/keyboard_theme_ios_dark</item>
     </string-array>
 
     <integer-array name="keyboard_theme_ids" translatable="false">
@@ -41,6 +43,8 @@
         <item>2</item>
         <item>7</item>
         <item>8</item>
+        <item>9</item>
+        <item>10</item>
     </integer-array>
 
     <string-array name="keyboard_theme_ids_string" translatable="false">
@@ -52,6 +56,8 @@
         <item>2</item>
         <item>7</item>
         <item>8</item>
+        <item>9</item>
+        <item>10</item>
     </string-array>
 
     <array name="keyboard_theme_colors" translatable="false">
@@ -63,5 +69,7 @@
         <item>@color/background_lxx_dark</item>
         <item>@color/background_typewriter</item>
         <item>@color/background_typewriter_dark</item>
+        <item>@color/background_ios</item>
+        <item>@color/background_ios_dark</item>
     </array>
 </resources>

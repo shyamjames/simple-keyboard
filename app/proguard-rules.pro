@@ -17,6 +17,3 @@
 #}
 
 -keep class com.projectstrings.inputmethod.R
--keep class com.projectstrings.inputmethod.latin.settings.SettingsFragment
--keep class com.projectstrings.inputmethod.latin.settings.LanguagesSettingsFragment
--keep class com.projectstrings.inputmethod.latin.settings.SingleLanguageSettingsFragment

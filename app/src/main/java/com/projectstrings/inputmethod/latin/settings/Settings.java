@@ -49,9 +49,13 @@ public final class Settings extends BroadcastReceiver implements SharedPreferenc
     public static final String SCREEN_THEME = "screen_theme";
     // In the same order as xml/prefs.xml
     public static final String PREF_AUTO_CAP = "auto_cap";
+    public static final String PREF_SHOW_SUGGESTIONS = "pref_show_suggestions";
+    public static final String PREF_AUTO_CORRECT = "pref_auto_correct";
+    public static final String PREF_LEARN_WORDS = "pref_learn_words";
     public static final String PREF_VIBRATE_ON = "vibrate_on";
     public static final String PREF_SOUND_ON = "sound_on";
     public static final String PREF_TYPEWRITER_SOUND = "pref_typewriter_sound";
+    public static final String PREF_RECENT_EMOJIS = "pref_recent_emojis";
     public static final String PREF_POPUP_ON = "popup_on";
     public static final String PREF_SHOW_LANGUAGE_SWITCH_KEY = "pref_show_language_switch_key";
     public static final String PREF_USE_ON_SCREEN = "pref_use_on_screen";
@@ -148,6 +152,9 @@ public final class Settings extends BroadcastReceiver implements SharedPreferenc
                         prefsEditor.putString(KeyboardTheme.KEYBOARD_THEME_KEY, appRestrictions.getString(key));
                         break;
                     case PREF_AUTO_CAP:
+                    case PREF_SHOW_SUGGESTIONS:
+                    case PREF_AUTO_CORRECT:
+                    case PREF_LEARN_WORDS:
                     case PREF_SHOW_NUMBER_ROW:
                     case PREF_SHOW_SPECIAL_CHARS:
                     case PREF_SHOW_LANGUAGE_SWITCH_KEY:

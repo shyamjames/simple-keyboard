@@ -37,6 +37,7 @@ import android.view.inputmethod.SurroundingText;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import com.projectstrings.inputmethod.keyboard.emoji.EmojiUtils;
 import com.projectstrings.inputmethod.latin.common.Constants;
 import com.projectstrings.inputmethod.latin.common.StringUtils;
 import com.projectstrings.inputmethod.latin.settings.SpacingAndPunctuations;
@@ -297,6 +298,66 @@ public final class RichInputConnection {
         final int length = mTextBeforeCursor.length();
         if (length < 1) return Constants.NOT_A_CODE;
         return Character.codePointBefore(mTextBeforeCursor, length);
+    }
+
+    /** @return the number of chars of the emoji before the cursor, or 0 if there is none. */
+    public int getEmojiLengthBeforeCursor() {
+        return EmojiUtils.getEmojiLengthAtEnd(mTextBeforeCursor);
+    }
+
+    public boolean endsWith(final String text) {
+        return mTextBeforeCursor.endsWith(text);
+    }
+
+    public boolean isSpaceAfterCursor() {
+        return mTextAfterCursor.startsWith(" ");
+    }
+
+    /**
+     * @return the word that ends at the cursor, or an empty string if there is none, or if it is
+     * a part of something else, like an address.
+     */
+    public String getWordAtCursor() {
+        final String before = mTextBeforeCursor;
+        final String after = mTextAfterCursor;
+        if (hasSelection() || (!after.isEmpty() && Character.isLetterOrDigit(after.charAt(0)))) {
+            return "";
+        }
+        int start = before.length();
+        while (start > 0 && isWordChar(before.charAt(start - 1))) {
+            start--;
+        }
+        if (start > 0 && (Character.isDigit(before.charAt(start - 1))
+                || "@#/._\\".indexOf(before.charAt(start - 1)) >= 0)) {
+            return "";
+        }
+        while (start < before.length() && !Character.isLetter(before.charAt(start))) {
+            start++;
+        }
+        return before.substring(start);
+    }
+
+    /** @return true if the word at the cursor begins a sentence, so its capital is no sign. */
+    public boolean isSentenceStart(final String word) {
+        final String before = mTextBeforeCursor;
+        int end = Math.max(0, before.length() - word.length());
+        while (end > 0 && before.charAt(end - 1) == Constants.CODE_SPACE) {
+            end--;
+        }
+        return end == 0 || ".!?\n".indexOf(before.charAt(end - 1)) >= 0;
+    }
+
+    private static boolean isWordChar(final char c) {
+        return Character.isLetter(c) || c == '\'' || c == '’'
+                || Character.getType(c) == Character.NON_SPACING_MARK;
+    }
+
+    /** @return true if there is a single space after a word before the cursor. */
+    public boolean isSpaceAfterWordBeforeCursor() {
+        final int length = mTextBeforeCursor.length();
+        return !hasSelection() && length > 1
+                && mTextBeforeCursor.charAt(length - 1) == Constants.CODE_SPACE
+                && Character.isLetterOrDigit(Character.codePointBefore(mTextBeforeCursor, length - 1));
     }
 
     public void replaceText(final int startPosition, final int endPosition, CharSequence text) {

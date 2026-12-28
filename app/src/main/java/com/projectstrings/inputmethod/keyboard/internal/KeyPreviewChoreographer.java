@@ -23,6 +23,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.content.Context;
 import android.view.View;
+import android.view.View.MeasureSpec;
 import android.view.ViewGroup;
 
 import java.util.ArrayDeque;
@@ -66,7 +67,12 @@ public final class KeyPreviewChoreographer {
         }
         final Context context = placerView.getContext();
         keyPreviewView = new KeyPreviewView(context, null /* attrs */);
-        keyPreviewView.setBackgroundResource(mParams.mPreviewBackgroundResId);
+        if (mParams.mBalloonColor != 0) {
+            keyPreviewView.setBackground(new KeyPreviewBalloon(mParams.mBalloonColor,
+                    context.getResources().getDisplayMetrics().density));
+        } else {
+            keyPreviewView.setBackgroundResource(mParams.mPreviewBackgroundResId);
+        }
         placerView.addView(keyPreviewView, ViewLayoutUtils.newLayoutParam(placerView, 0, 0));
         return keyPreviewView;
     }
@@ -102,7 +108,13 @@ public final class KeyPreviewChoreographer {
             final ViewGroup placerView, final boolean withAnimation,
             final int backgroundColor) {
         final KeyPreviewView keyPreviewView = getKeyPreviewView(key, placerView);
-        placeKeyPreview(key, keyPreviewView, iconsSet, drawParams, keyboardOrigin, backgroundColor);
+        if (mParams.mBalloonColor != 0) {
+            placeBalloon(key, keyPreviewView, iconsSet, drawParams, keyboardOrigin,
+                    placerView.getWidth());
+        } else {
+            placeKeyPreview(key, keyPreviewView, iconsSet, drawParams, keyboardOrigin,
+                    backgroundColor);
+        }
         showKeyPreview(key, keyPreviewView, withAnimation);
     }
 
@@ -130,6 +142,28 @@ public final class KeyPreviewChoreographer {
                 keyPreviewView, previewX, previewY, previewWidth, previewHeight);
         //keyPreviewView.setPivotX(previewWidth / 2.0f);
         //keyPreviewView.setPivotY(previewHeight);
+    }
+
+    private void placeBalloon(final Key key, final KeyPreviewView keyPreviewView,
+            final KeyboardIconsSet iconsSet, final KeyDrawParams drawParams,
+            final int[] originCoords, final int parentWidth) {
+        final KeyPreviewBalloon balloon = (KeyPreviewBalloon)keyPreviewView.getBackground();
+        balloon.setGeometry(key.getX() + CoordinateUtils.x(originCoords), key.getWidth(),
+                key.getHeight(), parentWidth);
+        mParams.setBalloonGeometry(
+                balloon.getHeadWidth(), balloon.getHeadHeight(), balloon.getNeckHeight());
+        keyPreviewView.setPreviewVisual(key, iconsSet, drawParams, 0 /* backgroundColor */);
+        // Center the label in the head.
+        keyPreviewView.setPadding(balloon.getHeadX(), balloon.getMargin(),
+                balloon.getWidth() - balloon.getHeadX() - balloon.getHeadWidth(),
+                balloon.getHeight() - balloon.getMargin() - balloon.getHeadHeight());
+        keyPreviewView.measure(
+                MeasureSpec.makeMeasureSpec(balloon.getWidth(), MeasureSpec.EXACTLY),
+                MeasureSpec.makeMeasureSpec(balloon.getHeight(), MeasureSpec.EXACTLY));
+        ViewLayoutUtils.placeViewAt(keyPreviewView,
+                key.getX() + CoordinateUtils.x(originCoords) - balloon.getKeyX(),
+                key.getY() + CoordinateUtils.y(originCoords) - balloon.getKeyY(),
+                balloon.getWidth(), balloon.getHeight());
     }
 
     void showKeyPreview(final Key key, final KeyPreviewView keyPreviewView,

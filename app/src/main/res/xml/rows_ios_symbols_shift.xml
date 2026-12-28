@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Shyam James
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+
+<merge
+    xmlns:latin="http://schemas.android.com/apk/res-auto"
+>
+    <include
+        latin:keyboardLayout="@xml/key_styles_less_greater" />
+    <Row
+        latin:keyWidth="10%p"
+    >
+        <include
+            latin:keyboardLayout="@xml/keys_square_brackets" />
+        <include
+            latin:keyboardLayout="@xml/keys_curly_brackets" />
+        <Key
+            latin:keySpec="\#"
+            latin:moreKeys="&#x2116;" />
+        <Key
+            latin:keySpec="!text/keyspec_symbols_percent"
+            latin:moreKeys="!text/morekeys_symbols_percent" />
+        <Key
+            latin:keySpec="^"
+            latin:moreKeys="&#x2191;,&#x2193;,&#x2190;,&#x2192;" />
+        <Key
+            latin:keySpec="*"
+            latin:moreKeys="!text/morekeys_star" />
+        <Key
+            latin:keySpec="+"
+            latin:moreKeys="!text/morekeys_plus" />
+        <Key
+            latin:keySpec="="
+            latin:moreKeys="&#x2260;,&#x2248;,&#x221E;" />
+    </Row>
+    <Row
+        latin:keyWidth="10%p"
+    >
+        <Key
+            latin:keySpec="_" />
+        <Key
+            latin:keySpec="\\" />
+        <Key
+            latin:keySpec="|" />
+        <Key
+            latin:keySpec="~" />
+        <Key
+            latin:keyStyle="lessKeyStyle"
+            latin:backgroundType="normal" />
+        <Key
+            latin:keyStyle="greaterKeyStyle"
+            latin:backgroundType="normal" />
+        <Key
+            latin:keyStyle="moreCurrency1KeyStyle" />
+        <Key
+            latin:keyStyle="moreCurrency2KeyStyle" />
+        <Key
+            latin:keyStyle="moreCurrency3KeyStyle" />
+        <Key
+            latin:keySpec="&#x2022;"
+            latin:moreKeys="!text/morekeys_bullet" />
+    </Row>
+    <Row
+        latin:keyWidth="14%p"
+    >
+        <Key
+            latin:keyStyle="backFromMoreSymbolKeyStyle"
+            latin:keyWidth="14%p" />
+        <Key
+            latin:keySpec="."
+            latin:moreKeys="&#x2026;"
+            latin:keyXPos="15%p" />
+        <Key
+            latin:keySpec="!text/keyspec_comma" />
+        <Key
+            latin:keySpec="!text/keyspec_symbols_question"
+            latin:moreKeys="!text/morekeys_question" />
+        <Key
+            latin:keySpec="!"
+            latin:moreKeys="!text/morekeys_exclamation" />
+        <Key
+            latin:keySpec="\'"
+            latin:moreKeys="!text/morekeys_single_quote" />
+        <Key
+            latin:keyStyle="deleteKeyStyle"
+            latin:keyXPos="86%p"
+            latin:keyWidth="14%p" />
+    </Row>
+    <Row
+        latin:keyWidth="12.5%p"
+    >
+        <Key
+            latin:keyStyle="toAlphaKeyStyle" />
+        <include
+            latin:keyboardLayout="@xml/keys_ios_bottom" />
+        <Key
+            latin:keyStyle="enterKeyStyle"
+            latin:keyWidth="fillRight" />
+    </Row>
+</merge>

@@ -36,6 +36,13 @@
         <attr name="popupPanelBackgroundColor" format="color" />
         <attr name="keyPressedBackgroundColor" format="color" />
         <attr name="keyNormalBackgroundColor" format="color" />
+        <!-- Background of the buttons in the bar of the emoji panel, none if it isn't set. -->
+        <attr name="emojiButtonBackground" format="reference" />
+        <!-- Colors of the keys of the iOS style themes. -->
+        <attr name="iosKeyColor" format="color" />
+        <attr name="iosKeyShadowColor" format="color" />
+        <attr name="iosFunctionalKeyColor" format="color" />
+        <attr name="iosFunctionalKeyPressedColor" format="color" />
     </declare-styleable>
 
     <declare-styleable name="KeyboardView">
@@ -61,6 +68,13 @@
         <!-- Amount to offset the touch Y coordinate by, for bias correction. -->
         <attr name="verticalCorrection" format="dimension" />
 
+        <!-- Shows the letters of a long press in the corner of the keys. -->
+        <attr name="showKeyHintLetters" format="boolean" />
+        <!-- Label color of the pressed key, if it is different. -->
+        <attr name="keyPressedTextColor" format="color" />
+        <!-- Label color of the enter key when it performs an action, if it is different. -->
+        <attr name="actionKeyTextColor" format="color" />
+
         <!-- Draws the whole keyboard in code, instead of using the background drawables. -->
         <attr name="keyboardSkin" format="enum">
             <enum name="none" value="0" />
@@ -73,6 +87,10 @@
         <!-- Size of the text for spacebar language label, in the proportion of key height. -->
         <attr name="languageOnSpacebarTextRatio" format="fraction" />
         <attr name="languageOnSpacebarTextColor" format="color" />
+        <!-- Shown on the spacebar if there is only one language. -->
+        <attr name="spacebarLabel" format="string" />
+        <!-- Shows the key preview as a balloon that grows out of the key, in this color. -->
+        <attr name="keyPreviewBalloonColor" format="color" />
         <!-- Fadeout animator for spacebar language label. -->
         <attr name="languageOnSpacebarFinalAlpha" format="integer" />
         <!-- Fadeout and fadein animator for altCodeWhileTyping keys. -->
@@ -337,6 +355,8 @@
             <enum name="LXXSystemBorder" value="6" />
             <enum name="Typewriter" value="7" />
             <enum name="TypewriterDark" value="8" />
+            <enum name="Ios" value="9" />
+            <enum name="IosDark" value="10" />
         </attr>
         <!-- This should be aligned with
              {@link com.projectstrings.inputmethod.keyboard.KeyboardId#MODE_TEXT} etc. -->
@@ -399,11 +419,5 @@
         <attr name="elementKeyboard" format="reference"/>
         <!-- Indicates if the keyboard layout supports being split or not. false by default -->
         <attr name="allowRedundantMoreKeys" format="boolean" />
-    </declare-styleable>
-
-    <declare-styleable name="SeekBarDialogPreference">
-        <attr name="maxValue" format="integer" />
-        <attr name="minValue" format="integer" />
-        <attr name="stepValue" format="integer" />
     </declare-styleable>
 </resources>

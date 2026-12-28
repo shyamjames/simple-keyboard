@@ -3,6 +3,7 @@
 /*
 **
 ** Copyright 2010, The Android Open Source Project
+** Modified by Shyam James, 2026
 **
 ** Licensed under the Apache License, Version 2.0 (the "License");
 ** you may not use this file except in compliance with the License.
@@ -21,20 +22,60 @@
 <merge
     xmlns:latin="http://schemas.android.com/apk/res-auto"
 >
-    <Row
-        latin:keyWidth="10%p"
-    >
-        <Key
-            latin:keyStyle="toSymbolKeyStyle"
-            latin:keyWidth="15%p" />
-        <include
-            latin:keyboardLayout="@xml/key_comma" />
-        <include
-            latin:keyboardLayout="@xml/key_space_5kw" />
-        <include
-            latin:keyboardLayout="@xml/key_period" />
-        <Key
-            latin:keyStyle="enterKeyStyle"
-            latin:keyWidth="fillRight" />
-    </Row>
+    <switch>
+        <!-- Dvorak has letters in this row. -->
+        <case
+            latin:keyboardLayoutSet="dvorak"
+        >
+            <Row
+                latin:keyWidth="10%p"
+            >
+                <Key
+                    latin:keyStyle="toSymbolKeyStyle"
+                    latin:keyWidth="15%p" />
+                <include
+                    latin:keyboardLayout="@xml/key_comma" />
+                <include
+                    latin:keyboardLayout="@xml/key_space_5kw" />
+                <include
+                    latin:keyboardLayout="@xml/key_period" />
+                <Key
+                    latin:keyStyle="enterKeyStyle"
+                    latin:keyWidth="fillRight" />
+            </Row>
+        </case>
+        <case
+            latin:keyboardTheme="Ios|IosDark"
+        >
+            <Row
+                latin:keyWidth="12.5%p"
+            >
+                <Key
+                    latin:keyStyle="toSymbolKeyStyle" />
+                <include
+                    latin:keyboardLayout="@xml/keys_ios_bottom" />
+                <Key
+                    latin:keyStyle="enterKeyStyle"
+                    latin:keyWidth="fillRight" />
+            </Row>
+        </case>
+        <default>
+            <Row
+                latin:keyWidth="10%p"
+            >
+                <Key
+                    latin:keyStyle="toSymbolKeyStyle"
+                    latin:keyWidth="15%p" />
+                <include
+                    latin:keyboardLayout="@xml/key_comma" />
+                <include
+                    latin:keyboardLayout="@xml/key_space_5kw" />
+                <include
+                    latin:keyboardLayout="@xml/key_period" />
+                <Key
+                    latin:keyStyle="enterKeyStyle"
+                    latin:keyWidth="fillRight" />
+            </Row>
+        </default>
+    </switch>
 </merge>

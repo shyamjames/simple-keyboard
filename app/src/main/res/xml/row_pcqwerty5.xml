@@ -3,6 +3,7 @@
 /*
 **
 ** Copyright 2012, The Android Open Source Project
+** Modified by Shyam James, 2026
 **
 ** Licensed under the Apache License, Version 2.0 (the "License");
 ** you may not use this file except in compliance with the License.
@@ -37,8 +38,8 @@
             <case
                 latin:languageSwitchKeyEnabled="true"
             >
-                <Spacer
-                    latin:keyWidth="7.692%p" />
+                <include
+                    latin:keyboardLayout="@xml/key_pcqwerty_emoji" />
                 <Key
                     latin:keyStyle="languageSwitchKeyStyle"
                     latin:keyWidth="11.538%p" />
@@ -48,8 +49,10 @@
             </case>
             <!-- languageSwitchKeyEnabled="false" -->
             <default>
+                <include
+                    latin:keyboardLayout="@xml/key_pcqwerty_emoji" />
                 <Spacer
-                    latin:keyWidth="15.384%p" />
+                    latin:keyWidth="7.692%p" />
                 <Key
                     latin:keyStyle="spaceKeyStyle"
                     latin:keyWidth="46.152%p" />

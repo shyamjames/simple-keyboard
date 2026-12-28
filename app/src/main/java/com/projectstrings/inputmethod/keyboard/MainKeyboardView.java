@@ -106,6 +106,9 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
     private final TimerHandler mTimerHandler;
     private final int mLanguageOnSpacebarHorizontalMargin;
 
+    /** Shown on the spacebar if there is only one language, or null. */
+    private final String mSpacebarLabel;
+
     /** Sounds of the skin, or null if the regular key sounds are used. */
     private final TypewriterSounds mSkinSounds;
     private boolean mIsTouchingSoundButton;
@@ -148,6 +151,8 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
                 R.styleable.MainKeyboardView_languageOnSpacebarTextRatio, 1, 1, 1.0f);
         mLanguageOnSpacebarTextColor = mainKeyboardViewAttr.getColor(
                 R.styleable.MainKeyboardView_languageOnSpacebarTextColor, 0);
+        mSpacebarLabel = mainKeyboardViewAttr.getString(
+                R.styleable.MainKeyboardView_spacebarLabel);
         mLanguageOnSpacebarFinalAlpha = mainKeyboardViewAttr.getInt(
                 R.styleable.MainKeyboardView_languageOnSpacebarFinalAlpha,
                 Constants.Color.ALPHA_OPAQUE);
@@ -196,6 +201,10 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
         }
         mSkinSounds.onKeyPressed(code);
         return true;
+    }
+
+    public Typeface getLabelTypeface() {
+        return getKeyDrawParams().mTypeface;
     }
 
     public void performKeyReleaseSound() {
@@ -602,6 +611,8 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
             final RichInputMethodManager imm = RichInputMethodManager.getInstance();
             if (imm.hasMultipleEnabledSubtypes()) {
                 drawLanguageOnSpacebar(key, canvas, paint);
+            } else if (mSpacebarLabel != null) {
+                drawTextOnSpacebar(mSpacebarLabel, key, canvas, paint);
             }
         }
     }
@@ -649,19 +660,30 @@ public final class MainKeyboardView extends KeyboardView implements MoreKeysPane
         if (keyboard == null) {
             return;
         }
-        final int width = key.getWidth();
-        final int height = key.getHeight();
+        setSpacebarTextStyle(paint);
+        final String language = layoutLanguageOnSpacebar(
+                paint, keyboard.mId.mSubtype, key.getWidth());
+        drawTextOnSpacebar(language, key, canvas, paint);
+    }
+
+    private void setSpacebarTextStyle(final Paint paint) {
         paint.setTextAlign(Align.CENTER);
         paint.setTypeface(mSkin == null ? Typeface.DEFAULT : Typeface.SERIF);
         paint.setTextSize(mLanguageOnSpacebarTextSize);
-        final String language = layoutLanguageOnSpacebar(paint, keyboard.mId.mSubtype, width);
+    }
+
+    private void drawTextOnSpacebar(final String text, final Key key, final Canvas canvas,
+            final Paint paint) {
+        setSpacebarTextStyle(paint);
+        final int width = key.getWidth();
+        final int height = key.getHeight();
         // Draw language text with shadow
         final float descent = paint.descent();
         final float textHeight = -paint.ascent() + descent;
         final float baseline = height / 2 + textHeight / 2;
         paint.setColor(mLanguageOnSpacebarTextColor);
         paint.setAlpha(mLanguageOnSpacebarFinalAlpha);
-        canvas.drawText(language, width / 2, baseline - descent, paint);
+        canvas.drawText(text, width / 2, baseline - descent, paint);
         paint.clearShadowLayer();
         paint.setTextScaleX(1.0f);
     }

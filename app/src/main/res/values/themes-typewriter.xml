@@ -33,6 +33,7 @@
         <item name="mainKeyboardViewStyle">@style/MainKeyboardView.Typewriter</item>
         <item name="moreKeysKeyboardStyle">@style/MoreKeysKeyboard.Typewriter</item>
         <item name="moreKeysKeyboardViewStyle">@style/MoreKeysKeyboardView.Typewriter</item>
+        <item name="emojiButtonBackground">@drawable/typewriter_emoji_button</item>
         <item name="functionalTextColor">@color/key_text_color_typewriter</item>
         <item name="popupPanelBackgroundColor">@color/popup_background_typewriter</item>
         <item name="keyPressedBackgroundColor">@color/key_background_pressed_typewriter</item>

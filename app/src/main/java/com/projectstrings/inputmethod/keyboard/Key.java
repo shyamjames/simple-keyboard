@@ -140,6 +140,7 @@ public class Key implements Comparable<Key> {
     private final int mBackgroundType;
     public static final int BACKGROUND_TYPE_NORMAL = 1;
     public static final int BACKGROUND_TYPE_FUNCTIONAL = 2;
+    public static final int BACKGROUND_TYPE_ACTION = 5;
     public static final int BACKGROUND_TYPE_SPACEBAR = 6;
 
     private final int mActionFlags;
@@ -886,6 +887,10 @@ public class Key implements Comparable<Key> {
      * @return the background drawable of the key.
      * @see android.graphics.drawable.StateListDrawable#setState(int[])
      */
+    public final boolean isActionKey() {
+        return mBackgroundType == BACKGROUND_TYPE_ACTION;
+    }
+
     public final Drawable selectBackgroundDrawable(final Drawable keyBackground,
             final Drawable functionalKeyBackground,
             final Drawable spacebarBackground) {

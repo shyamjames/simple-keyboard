@@ -163,6 +163,21 @@ public final class KeyboardLayoutSet {
         return getKeyboard(elementParams, id);
     }
 
+    /** Creates a keyboard that shares nothing with the keyboards that are in use. */
+    Keyboard createUncachedKeyboard(final int elementId) {
+        ElementParams elementParams =
+                mParams.mKeyboardLayoutSetElementIdToParamsMap.get(elementId);
+        if (elementParams == null) {
+            elementParams = mParams.mKeyboardLayoutSetElementIdToParamsMap.get(
+                    KeyboardId.ELEMENT_ALPHABET);
+        }
+        final KeyboardBuilder<KeyboardParams> builder =
+                new KeyboardBuilder<>(mContext, new KeyboardParams(UniqueKeysCache.NO_CACHE));
+        builder.setAllowRedundantMoreKes(elementParams.mAllowRedundantMoreKeys);
+        builder.load(elementParams.mKeyboardXmlId, new KeyboardId(elementId, mParams));
+        return builder.build();
+    }
+
     private Keyboard getKeyboard(final ElementParams elementParams, final KeyboardId id) {
         final SoftReference<Keyboard> ref = sKeyboardCache.get(id);
         final Keyboard cachedKeyboard = (ref == null) ? null : ref.get();

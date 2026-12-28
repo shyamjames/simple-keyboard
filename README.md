@@ -31,3 +31,9 @@ This keyboard is based on AOSP LatinIME keyboard. You can get the original sourc
 Forked from [rkkr/simple-keyboard](https://github.com/rkkr/simple-keyboard) by Raimondas Rimkus and contributors.
 
 The typewriter sounds are cut from a [recording of an Erika 5 typewriter](https://commons.wikimedia.org/wiki/File:WWS_Typewriter.ogg) by Konrad Gutkowski / Work With Sounds, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The recording was cut and mixed by `tools/typewriter_sounds.py`.
+
+The emoji list is created by `tools/emoji_list.py` from the [Unicode emoji data](https://www.unicode.org/Public/emoji/16.0/emoji-test.txt), © 2024 Unicode®, Inc., [Unicode License](https://www.unicode.org/license.txt).
+
+The words of the emoji search are created by `tools/emoji_keywords.py` from [Unicode CLDR](https://github.com/unicode-org/cldr-json), © 2015-2024 Unicode, Inc., under the [Unicode License](licenses/UNICODE-LICENSE.txt).
+
+The words of the suggestion bar are created by `tools/word_list.py` from the English word list of the [AOSP LatinIME keyboard](https://android.googlesource.com/platform/packages/inputmethods/LatinIME/), under the [Apache License 2.0](licenses/AOSP-LATINIME-NOTICE.txt).

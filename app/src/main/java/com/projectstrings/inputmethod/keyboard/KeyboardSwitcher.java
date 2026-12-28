@@ -31,6 +31,9 @@ import android.view.inputmethod.EditorInfo;
 import com.projectstrings.inputmethod.R;
 import com.projectstrings.inputmethod.event.Event;
 import com.projectstrings.inputmethod.keyboard.KeyboardLayoutSet.KeyboardLayoutSetException;
+import com.projectstrings.inputmethod.compat.PreferenceManagerCompat;
+import com.projectstrings.inputmethod.keyboard.emoji.EmojiPanelView;
+import com.projectstrings.inputmethod.keyboard.emoji.EmojiSearchView;
 import com.projectstrings.inputmethod.keyboard.internal.KeyboardState;
 import com.projectstrings.inputmethod.keyboard.internal.KeyboardTextsSet;
 import com.projectstrings.inputmethod.latin.InputView;
@@ -38,6 +41,7 @@ import com.projectstrings.inputmethod.latin.LatinIME;
 import com.projectstrings.inputmethod.latin.RichInputMethodManager;
 import com.projectstrings.inputmethod.latin.settings.Settings;
 import com.projectstrings.inputmethod.latin.settings.SettingsValues;
+import com.projectstrings.inputmethod.latin.suggestions.SuggestionBarView;
 import com.projectstrings.inputmethod.latin.utils.CapsModeUtils;
 import com.projectstrings.inputmethod.latin.utils.LanguageOnSpacebarUtils;
 import com.projectstrings.inputmethod.latin.utils.RecapitalizeStatus;
@@ -47,6 +51,8 @@ public final class KeyboardSwitcher implements KeyboardState.SwitchActions {
     private static final String TAG = KeyboardSwitcher.class.getSimpleName();
 
     private MainKeyboardView mKeyboardView;
+    private EmojiPanelView mEmojiPanelView;
+    private EmojiSearchView mEmojiSearchView;
     private LatinIME mLatinIME;
     private RichInputMethodManager mRichImm;
 
@@ -357,6 +363,51 @@ public final class KeyboardSwitcher implements KeyboardState.SwitchActions {
         return mKeyboardView;
     }
 
+    public void openEmojiPanel() {
+        if (mEmojiPanelView != null && mKeyboardView.getKeyboard() != null) {
+            mEmojiPanelView.open(
+                    Settings.readKeyboardColor(
+                            PreferenceManagerCompat.getDeviceSharedPreferences(mLatinIME), mLatinIME),
+                    mKeyboardTextsSet.getText("keylabel_to_alpha"));
+        }
+    }
+
+    public void closeEmojiPanel() {
+        if (mEmojiPanelView != null && mEmojiPanelView.isOpen()) {
+            mEmojiPanelView.close();
+        }
+    }
+
+    /** Replaces the emoji panel by the letters, with the search above them. */
+    public void openEmojiSearch() {
+        closeEmojiPanel();
+        if (mEmojiSearchView != null) {
+            mEmojiSearchView.open(Settings.readKeyboardColor(
+                    PreferenceManagerCompat.getDeviceSharedPreferences(mLatinIME), mLatinIME));
+        }
+    }
+
+    public void closeEmojiSearch() {
+        if (isSearchingEmoji()) {
+            mEmojiSearchView.close();
+        }
+    }
+
+    public boolean isSearchingEmoji() {
+        return mEmojiSearchView != null && mEmojiSearchView.isOpen();
+    }
+
+    public EmojiSearchView getEmojiSearchView() {
+        return mEmojiSearchView;
+    }
+
+    /** @return true if a period is typed with two spaces, because the keyboard has no period key. */
+    public boolean isDoubleSpacePeriodEnabled() {
+        final Keyboard keyboard = getKeyboard();
+        return mKeyboardTheme != null && mKeyboardTheme.isIosStyle()
+                && keyboard != null && !keyboard.mId.passwordInput();
+    }
+
     public void deallocateMemory() {
         if (mKeyboardView != null) {
             mKeyboardView.cancelAllOngoingEvents();
@@ -376,6 +427,13 @@ public final class KeyboardSwitcher implements KeyboardState.SwitchActions {
 
         mKeyboardView = currentInputView.findViewById(R.id.keyboard_view);
         mKeyboardView.setKeyboardActionListener(mLatinIME);
+        mEmojiPanelView = currentInputView.findViewById(R.id.emoji_panel);
+        final SuggestionBarView suggestionBar = currentInputView.findViewById(R.id.suggestion_bar);
+        mLatinIME.setSuggestionBar(suggestionBar);
+        mEmojiPanelView.initialize(mKeyboardView, suggestionBar, mLatinIME, mLatinIME::closeEmojiPanel,
+                mLatinIME::openEmojiSearch);
+        mEmojiSearchView = currentInputView.findViewById(R.id.emoji_search);
+        mEmojiSearchView.initialize(mEmojiPanelView, mLatinIME);
         return currentInputView;
     }
 }

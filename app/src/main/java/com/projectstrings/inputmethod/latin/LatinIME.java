@@ -35,6 +35,7 @@ import android.os.Build;
 import android.os.Debug;
 import android.os.IBinder;
 import android.os.Message;
+import android.os.SystemClock;
 import android.text.InputType;
 import android.text.TextUtils;
 import android.util.Log;
@@ -62,12 +63,16 @@ import com.projectstrings.inputmethod.keyboard.KeyboardActionListener;
 import com.projectstrings.inputmethod.keyboard.KeyboardId;
 import com.projectstrings.inputmethod.keyboard.KeyboardSwitcher;
 import com.projectstrings.inputmethod.keyboard.MainKeyboardView;
+import com.projectstrings.inputmethod.keyboard.emoji.EmojiSearchView;
 import com.projectstrings.inputmethod.latin.common.Constants;
+import com.projectstrings.inputmethod.latin.common.StringUtils;
 import com.projectstrings.inputmethod.latin.define.DebugFlags;
 import com.projectstrings.inputmethod.latin.inputlogic.InputLogic;
 import com.projectstrings.inputmethod.latin.settings.Settings;
 import com.projectstrings.inputmethod.latin.settings.SettingsActivity;
 import com.projectstrings.inputmethod.latin.settings.SettingsValues;
+import com.projectstrings.inputmethod.latin.suggestions.SuggestionBarView;
+import com.projectstrings.inputmethod.latin.suggestions.SuggestionController;
 import com.projectstrings.inputmethod.latin.utils.ApplicationUtils;
 import com.projectstrings.inputmethod.latin.utils.LeakGuardHandlerWrapper;
 import com.projectstrings.inputmethod.latin.utils.ResourceUtils;
@@ -77,11 +82,13 @@ import com.projectstrings.inputmethod.latin.utils.ViewLayoutUtils;
  * Input method implementation for Qwerty'ish keyboard.
  */
 public class LatinIME extends InputMethodService implements KeyboardActionListener,
-        RichInputMethodManager.SubtypeChangedListener {
+        RichInputMethodManager.SubtypeChangedListener, EmojiSearchView.OnSearchListener,
+        SuggestionController.Host {
     static final String TAG = LatinIME.class.getSimpleName();
     private static final boolean TRACE = false;
 
     private static final int EXTENDED_TOUCHABLE_REGION_HEIGHT = 100;
+    private static final long DOUBLE_SPACE_PERIOD_TIMEOUT = 1100;
     private static final int PERIOD_FOR_AUDIO_AND_HAPTIC_FEEDBACK_IN_KEY_REPEAT = 2;
     private static final int PENDING_IMS_CALLBACK_DURATION_MILLIS = 800;
     static final long DELAY_DEALLOCATE_MEMORY_MILLIS = TimeUnit.SECONDS.toMillis(10);
@@ -89,6 +96,8 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
     final Settings mSettings;
     private Locale mLocale;
     final InputLogic mInputLogic = new InputLogic(this /* LatinIME */);
+    final SuggestionController mSuggestions =
+            new SuggestionController(this, mInputLogic.mConnection, this);
 
     // TODO: Move these {@link View}s to {@link KeyboardSwitcher}.
     private View mInputView;
@@ -96,6 +105,7 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
     private RichInputMethodManager mRichImm;
     final KeyboardSwitcher mKeyboardSwitcher;
 
+    private long mLastSpaceTime;
     private AlertDialog mOptionsDialog;
 
     public final UIHandler mHandler = new UIHandler(this);
@@ -120,6 +130,7 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
             case MSG_UPDATE_SHIFT_STATE:
                 switcher.requestUpdatingShiftState(latinIme.getCurrentAutoCapsState(),
                         latinIme.getCurrentRecapitalizeState());
+                latinIme.mSuggestions.update();
                 break;
             case MSG_DEALLOCATE_MEMORY:
                 latinIme.deallocateMemory();
@@ -282,6 +293,7 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
 
     @Override
     public void onDestroy() {
+        mSuggestions.onDestroy();
         mSettings.onDestroy();
         unregisterReceiver(mRingerModeChangeReceiver);
         super.onDestroy();
@@ -449,6 +461,8 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
         }
         if (isDifferentTextField) {
             mainKeyboardView.closing();
+            switcher.closeEmojiSearch();
+            switcher.closeEmojiPanel();
             currentSettingsValues = mSettings.getCurrent();
 
             switcher.loadKeyboard(editorInfo, currentSettingsValues, getCurrentAutoCapsState(),
@@ -459,6 +473,7 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
             switcher.resetKeyboardStateToAlphabet(getCurrentAutoCapsState(),
                     getCurrentRecapitalizeState());
         }
+        startSuggestions();
 
         if (TRACE) Debug.startMethodTracing("/data/trace/latinime");
     }
@@ -473,6 +488,8 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
     @Override
     public void onWindowHidden() {
         super.onWindowHidden();
+        mKeyboardSwitcher.closeEmojiSearch();
+        mKeyboardSwitcher.closeEmojiPanel();
         final MainKeyboardView mainKeyboardView = mKeyboardSwitcher.getMainKeyboardView();
         if (mainKeyboardView != null) {
             mainKeyboardView.closing();
@@ -490,6 +507,7 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
 
     void onFinishInputViewInternal(final boolean finishingInput) {
         super.onFinishInputView(finishingInput);
+        mSuggestions.onFinishInput();
     }
 
     protected void deallocateMemory() {
@@ -549,7 +567,10 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
             outInsets.visibleTopInsets = inputHeight;
             return;
         }
-        final int visibleTopY = inputHeight - visibleKeyboardView.getHeight();
+        final int visibleTopY = inputHeight - visibleKeyboardView.getHeight()
+                - (mKeyboardSwitcher.isSearchingEmoji()
+                        ? mKeyboardSwitcher.getEmojiSearchView().getHeight()
+                        : mSuggestions.getBarHeight());
         // Need to set expanded touchable region only if a keyboard view is being shown.
         if (visibleKeyboardView.isShown()) {
             final int touchLeft = 0;
@@ -622,6 +643,9 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
     }
 
     int getCurrentAutoCapsState() {
+        if (mKeyboardSwitcher.isSearchingEmoji()) {
+            return Constants.TextUtils.CAP_MODE_OFF;
+        }
         return mInputLogic.getCurrentAutoCapsState(mSettings.getCurrent(),
                 mRichImm.getCurrentSubtype().getKeyboardLayoutSet());
     }
@@ -654,6 +678,9 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
 
     @Override
     public void onMoveCursorPointer(int steps) {
+        if (mKeyboardSwitcher.isSearchingEmoji()) {
+            return;
+        }
         if (mInputLogic.mConnection.hasCursorPosition()) {
             if (TextUtils.getLayoutDirectionFromLocale(getCurrentLayoutLocale()) == View.LAYOUT_DIRECTION_RTL)
                 steps = -steps;
@@ -677,6 +704,9 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
 
     @Override
     public void onMoveDeletePointer(int steps) {
+        if (mKeyboardSwitcher.isSearchingEmoji()) {
+            return;
+        }
         if (mInputLogic.mConnection.hasCursorPosition()) {
             steps = mInputLogic.mConnection.getUnicodeSteps(steps, false);
             if (steps == 0) {
@@ -695,7 +725,7 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
 
     @Override
     public void onUpWithDeletePointerActive() {
-        if (mInputLogic.mConnection.hasSelection())
+        if (mInputLogic.mConnection.hasSelection() && !mKeyboardSwitcher.isSearchingEmoji())
             mInputLogic.mConnection.deleteSelectedText();
     }
 
@@ -730,8 +760,125 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
     @Override
     public void onCodeInput(final int codePoint, final int x, final int y,
             final boolean isKeyRepeat) {
+        if (codePoint == Constants.CODE_EMOJI) {
+            mKeyboardSwitcher.closeEmojiSearch();
+            mKeyboardSwitcher.openEmojiPanel();
+            return;
+        }
+        if (mKeyboardSwitcher.isSearchingEmoji() && onEmojiSearchInput(codePoint, isKeyRepeat)) {
+            return;
+        }
+        if (typePeriodForDoubleSpace(codePoint, isKeyRepeat)) {
+            return;
+        }
+        if (mSuggestions.onKey(codePoint, isKeyRepeat)) {
+            return;
+        }
         final Event event = createSoftwareKeypressEvent(getCodePointForKeyboard(codePoint), isKeyRepeat);
         onEvent(event);
+    }
+
+    /** Replaces the space before the cursor if the space key is pressed twice in a row. */
+    private boolean typePeriodForDoubleSpace(final int codePoint, final boolean isKeyRepeat) {
+        final long now = SystemClock.uptimeMillis();
+        final boolean isSecondSpace = codePoint == Constants.CODE_SPACE && !isKeyRepeat
+                && now - mLastSpaceTime < DOUBLE_SPACE_PERIOD_TIMEOUT;
+        if (isSecondSpace && mKeyboardSwitcher.isDoubleSpacePeriodEnabled()
+                && mInputLogic.mConnection.isSpaceAfterWordBeforeCursor()) {
+            mLastSpaceTime = 0;
+            mInputLogic.mConnection.deleteTextBeforeCursor(1);
+            onTextInput(". ");
+            return true;
+        }
+        mLastSpaceTime = codePoint == Constants.CODE_SPACE ? now : 0;
+        return false;
+    }
+
+    public void openEmojiSearch() {
+        mKeyboardSwitcher.openEmojiSearch();
+        mKeyboardSwitcher.resetKeyboardStateToAlphabet(getCurrentAutoCapsState(),
+                getCurrentRecapitalizeState());
+    }
+
+    /**
+     * Handles a key while an emoji is searched.
+     * @return false if the key does the same as always.
+     */
+    private boolean onEmojiSearchInput(final int code, final boolean isKeyRepeat) {
+        final EmojiSearchView searchView = mKeyboardSwitcher.getEmojiSearchView();
+        switch (code) {
+        case Constants.CODE_LANGUAGE_SWITCH:
+        case Constants.CODE_SETTINGS:
+            return false;
+        case Constants.CODE_DELETE:
+            searchView.deleteLast();
+            break;
+        case Constants.CODE_ENTER:
+        case Constants.CODE_SHIFT_ENTER:
+        case Constants.CODE_ACTION_NEXT:
+        case Constants.CODE_ACTION_PREVIOUS:
+            searchView.pickFirst();
+            return true;
+        default:
+            if (Constants.isLetterCode(code)) {
+                searchView.append(StringUtils.newSingleCodePointString(code));
+            }
+            break;
+        }
+        // The keys that change the layout still have to do so, and nothing goes to the app.
+        mKeyboardSwitcher.onEvent(
+                createSoftwareKeypressEvent(getCodePointForKeyboard(code), isKeyRepeat),
+                getCurrentAutoCapsState(), getCurrentRecapitalizeState());
+        return true;
+    }
+
+    @Override
+    public void commitSuggestion(final int lengthToReplace, final String text) {
+        mInputLogic.mConnection.beginBatchEdit();
+        mInputLogic.mConnection.deleteTextBeforeCursor(lengthToReplace);
+        commitTextInput(text);
+        mInputLogic.mConnection.endBatchEdit();
+    }
+
+    @Override
+    public void onSuggestionPressed() {
+        onPressKey(Constants.CODE_OUTPUT_TEXT, 0 /* repeatCount */, true /* isSinglePointer */);
+        onReleaseKey(Constants.CODE_OUTPUT_TEXT, false /* withSliding */);
+    }
+
+    public void setSuggestionBar(final SuggestionBarView suggestionBar) {
+        mSuggestions.setBarView(suggestionBar);
+    }
+
+    private void startSuggestions() {
+        final MainKeyboardView keyboardView = mKeyboardSwitcher.getMainKeyboardView();
+        if (keyboardView != null) {
+            mSuggestions.onStartInput(mSettings.getCurrent(), getCurrentInputEditorInfo(),
+                    mRichImm.getCurrentSubtype().getLocaleObject(),
+                    keyboardView.getVisibility() == View.VISIBLE,
+                    Settings.readKeyboardColor(
+                            PreferenceManagerCompat.getDeviceSharedPreferences(this), this),
+                    keyboardView.getLabelTypeface());
+        }
+    }
+
+    @Override
+    public void onEmojiFound(final String emoji) {
+        onPressKey(emoji.codePointAt(0), 0 /* repeatCount */, true /* isSinglePointer */);
+        commitTextInput(emoji);
+    }
+
+    @Override
+    public void onSearchClosed() {
+        mKeyboardSwitcher.closeEmojiSearch();
+        mKeyboardSwitcher.openEmojiPanel();
+    }
+
+    public void closeEmojiPanel() {
+        mKeyboardSwitcher.closeEmojiPanel();
+        // The panel can be opened from the symbols, but it always leads back to the letters.
+        mKeyboardSwitcher.resetKeyboardStateToAlphabet(getCurrentAutoCapsState(),
+                getCurrentRecapitalizeState());
     }
 
     // This method is public for testability of LatinIME, but also in the future it should
@@ -762,6 +909,14 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
     // Called from PointerTracker through the KeyboardActionListener interface
     @Override
     public void onTextInput(final String rawText) {
+        if (mKeyboardSwitcher.isSearchingEmoji()) {
+            mKeyboardSwitcher.getEmojiSearchView().append(rawText);
+            return;
+        }
+        commitTextInput(rawText);
+    }
+
+    private void commitTextInput(final String rawText) {
         // TODO: have the keyboard pass the correct key code when we need it.
         final Event event = Event.createSoftwareTextEvent(rawText, Constants.CODE_OUTPUT_TEXT);
         final InputTransaction completeInputTransaction =
@@ -790,6 +945,7 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
             mKeyboardSwitcher.loadKeyboard(getCurrentInputEditorInfo(), mSettings.getCurrent(),
                     getCurrentAutoCapsState(), getCurrentRecapitalizeState());
         }
+        startSuggestions();
     }
 
     /**
@@ -809,6 +965,7 @@ public class LatinIME extends InputMethodService implements KeyboardActionListen
             break;
         default: // SHIFT_NO_UPDATE
         }
+        mSuggestions.update();
     }
 
     private void hapticAndAudioFeedback(final int code, final int repeatCount) {

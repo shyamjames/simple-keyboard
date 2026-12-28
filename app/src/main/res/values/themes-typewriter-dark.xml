@@ -27,6 +27,7 @@
         <item name="keyboardViewStyle">@style/KeyboardView.TypewriterDark</item>
         <item name="mainKeyboardViewStyle">@style/MainKeyboardView.TypewriterDark</item>
         <item name="moreKeysKeyboardViewStyle">@style/MoreKeysKeyboardView.TypewriterDark</item>
+        <item name="emojiButtonBackground">@drawable/typewriter_emoji_button</item>
         <item name="functionalTextColor">@color/key_text_color_typewriter_dark</item>
         <item name="popupPanelBackgroundColor">@color/popup_background_typewriter_dark</item>
         <item name="keyPressedBackgroundColor">@color/key_background_pressed_typewriter_dark</item>

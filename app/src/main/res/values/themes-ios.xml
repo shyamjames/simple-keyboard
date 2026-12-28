@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Shyam James
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+
+<resources>
+    <color name="background_ios">#D7D8DD</color>
+    <color name="ios_blue">#007AFF</color>
+    <color name="ios_shift_active">#D4D4D4</color>
+    <color name="ios_shift_active_icon">#000000</color>
+
+    <fraction name="ios_top_padding">3.5%p</fraction>
+    <fraction name="ios_vertical_gap">5.4%p</fraction>
+    <fraction name="ios_horizontal_gap">1.65%p</fraction>
+    <fraction name="ios_letter_height">55%</fraction>
+    <fraction name="ios_label_ratio">36%</fraction>
+
+    <style name="KeyboardTheme.Ios">
+        <item name="inputViewStyle">@style/InputView</item>
+        <item name="keyboardStyle">@style/Keyboard.Ios</item>
+        <item name="keyboardViewStyle">@style/KeyboardView.Ios</item>
+        <item name="mainKeyboardViewStyle">@style/MainKeyboardView.Ios</item>
+        <item name="moreKeysKeyboardStyle">@style/MoreKeysKeyboard.Ios</item>
+        <item name="moreKeysKeyboardViewStyle">@style/MoreKeysKeyboardView.Ios</item>
+        <item name="functionalTextColor">#000000</item>
+        <item name="popupPanelBackgroundColor">#FFFFFF</item>
+        <item name="keyPressedBackgroundColor">#C3C6CE</item>
+        <item name="keyNormalBackgroundColor">@color/background_ios</item>
+        <item name="iosKeyColor">#FFFFFF</item>
+        <item name="iosKeyShadowColor">#8A8B8F</item>
+        <item name="iosFunctionalKeyColor">#FFFFFF</item>
+        <item name="iosFunctionalKeyPressedColor">#B4B8C1</item>
+    </style>
+    <style
+        name="Keyboard.Ios"
+        parent="Keyboard"
+    >
+        <item name="keyboardTopPadding">@fraction/ios_top_padding</item>
+        <item name="keyboardBottomPadding">1%p</item>
+        <item name="verticalGap">@fraction/ios_vertical_gap</item>
+        <item name="horizontalGap">@fraction/ios_horizontal_gap</item>
+    </style>
+    <style
+        name="MoreKeysKeyboard.Ios"
+        parent="Keyboard.Ios"
+    >
+        <item name="keyboardTopPadding">0%p</item>
+        <item name="keyboardBottomPadding">0%p</item>
+        <item name="horizontalGap">0%p</item>
+    </style>
+    <style
+        name="KeyboardView.Ios"
+        parent="KeyboardView"
+    >
+        <item name="android:background">@color/background_ios</item>
+        <item name="keyBackground">@drawable/ios_key</item>
+        <item name="functionalKeyBackground">@drawable/ios_functional_key</item>
+        <item name="spacebarBackground">@drawable/ios_key</item>
+        <item name="showKeyHintLetters">false</item>
+        <item name="keyLetterWidth">90%</item>
+        <item name="keyLetterHeight">@fraction/ios_letter_height</item>
+        <item name="keyLabelRatio">@fraction/ios_label_ratio</item>
+        <item name="keyIconWidth">75%</item>
+        <item name="keyIconHeight">56%</item>
+        <item name="keyPreviewTextRatio">88%</item>
+        <item name="actionKeyTextColor">@android:color/white</item>
+        <item name="keyTextColor">#000000</item>
+        <item name="keyTextInactivatedColor">#99000000</item>
+        <item name="keyHintLetterColor">#99000000</item>
+        <item name="keyHintLabelColor">#99000000</item>
+        <item name="keyShiftedLetterHintInactivatedColor">#99000000</item>
+        <item name="keyShiftedLetterHintActivatedColor">#000000</item>
+        <item name="keyPreviewTextColor">#000000</item>
+        <item name="functionalTextColor">#000000</item>
+    </style>
+    <style
+        name="MainKeyboardView.Ios"
+        parent="KeyboardView.Ios"
+    >
+        <item name="keyPreviewBalloonColor">#FFFFFF</item>
+        <item name="keyPreviewDismissAnimator">@anim/key_preview_dismiss_ios</item>
+        <item name="spacebarLabel">@string/ios_key_space</item>
+        <item name="languageOnSpacebarTextColor">#000000</item>
+        <item name="languageOnSpacebarTextRatio">@fraction/ios_label_ratio</item>
+        <item name="languageOnSpacebarFinalAlpha">255</item>
+    </style>
+    <style
+        name="MoreKeysKeyboardView.Ios"
+        parent="KeyboardView.Ios"
+    >
+        <item name="android:background">@drawable/ios_popup_background</item>
+        <item name="keyBackground">@drawable/ios_popup_key</item>
+        <item name="functionalKeyBackground">@drawable/ios_popup_key</item>
+        <item name="keyPressedTextColor">@android:color/white</item>
+        <item name="verticalCorrection">@dimen/config_more_keys_keyboard_vertical_correction</item>
+    </style>
+</resources>

@@ -32,4 +32,25 @@
         android:orientation="vertical"
         android:layout_width="match_parent"
         android:layout_height="wrap_content" />
+    <com.projectstrings.inputmethod.latin.suggestions.SuggestionBarView
+        android:id="@+id/suggestion_bar"
+        android:layoutDirection="ltr"
+        android:layout_gravity="bottom"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+    <com.projectstrings.inputmethod.keyboard.emoji.EmojiPanelView
+        android:id="@+id/emoji_panel"
+        android:layoutDirection="ltr"
+        android:layout_gravity="bottom"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+    <com.projectstrings.inputmethod.keyboard.emoji.EmojiSearchView
+        android:id="@+id/emoji_search"
+        android:layoutDirection="ltr"
+        android:layout_gravity="bottom"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
 </com.projectstrings.inputmethod.latin.InputView>

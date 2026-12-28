@@ -329,7 +329,9 @@ public final class InputLogic {
             if (codePointBeforeCursor == Constants.NOT_A_CODE) {
                 sendDownUpKeyEvent(KeyEvent.KEYCODE_DEL);
             } else {
-                final int numChars = Character.isSupplementaryCodePoint(codePointBeforeCursor) ? 2 : 1;
+                final int emojiLength = mConnection.getEmojiLengthBeforeCursor();
+                final int numChars = emojiLength > 0 ? emojiLength
+                        : Character.charCount(codePointBeforeCursor);
                 mConnection.deleteTextBeforeCursor(numChars);
             }
         }

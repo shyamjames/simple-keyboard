@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Shyam James
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+
+<merge
+    xmlns:latin="http://schemas.android.com/apk/res-auto"
+>
+    <!-- Overrides the key styles of key_styles_common for the iOS style themes. -->
+    <switch>
+        <case
+            latin:keyboardLayoutSetElement="alphabetManualShifted|alphabetAutomaticShifted"
+        >
+            <key-style
+                latin:styleName="shiftKeyStyle"
+                latin:keySpec="!icon/ios_shift_key_shifted|!code/key_shift"
+                latin:backgroundType="stickyOn"
+                latin:parentStyle="baseForShiftKeyStyle" />
+        </case>
+        <case
+            latin:keyboardLayoutSetElement="alphabetShiftLocked"
+        >
+            <key-style
+                latin:styleName="shiftKeyStyle"
+                latin:keySpec="!icon/ios_shift_key_locked|!code/key_shift"
+                latin:backgroundType="stickyOn"
+                latin:parentStyle="baseForShiftKeyStyle" />
+        </case>
+        <default>
+            <key-style
+                latin:styleName="shiftKeyStyle"
+                latin:keySpec="!icon/ios_shift_key|!code/key_shift"
+                latin:backgroundType="stickyOff"
+                latin:parentStyle="baseForShiftKeyStyle" />
+        </default>
+    </switch>
+    <key-style
+        latin:styleName="deleteKeyStyle"
+        latin:keySpec="!icon/ios_delete_key|!code/key_delete"
+        latin:keyActionFlags="isRepeatable|noKeyPreview"
+        latin:backgroundType="functional" />
+    <key-style
+        latin:styleName="defaultEnterKeyStyle"
+        latin:keySpec="!string/ios_key_return|!code/key_enter"
+        latin:keyLabelFlags="preserveCase|autoXScale|followKeyLabelRatio|followFunctionalTextColor"
+        latin:keyActionFlags="noKeyPreview"
+        latin:backgroundType="functional"
+        latin:parentStyle="navigateMoreKeysStyle" />
+    <key-style
+        latin:styleName="iosActionKeyStyle"
+        latin:parentStyle="navigateMoreKeysStyle"
+        latin:keyLabelFlags="preserveCase|autoXScale|followKeyLabelRatio"
+        latin:keyActionFlags="noKeyPreview" />
+    <key-style
+        latin:styleName="goActionKeyStyle"
+        latin:keySpec="!string/ios_key_go|!code/key_enter"
+        latin:backgroundType="action"
+        latin:parentStyle="iosActionKeyStyle" />
+    <key-style
+        latin:styleName="nextActionKeyStyle"
+        latin:keySpec="!string/ios_key_next|!code/key_enter"
+        latin:backgroundType="action"
+        latin:parentStyle="iosActionKeyStyle" />
+    <key-style
+        latin:styleName="previousActionKeyStyle"
+        latin:keySpec="!string/ios_key_previous|!code/key_enter"
+        latin:backgroundType="action"
+        latin:parentStyle="iosActionKeyStyle" />
+    <key-style
+        latin:styleName="doneActionKeyStyle"
+        latin:keySpec="!string/ios_key_done|!code/key_enter"
+        latin:backgroundType="action"
+        latin:parentStyle="iosActionKeyStyle" />
+    <key-style
+        latin:styleName="sendActionKeyStyle"
+        latin:keySpec="!string/ios_key_send|!code/key_enter"
+        latin:backgroundType="action"
+        latin:parentStyle="iosActionKeyStyle" />
+    <key-style
+        latin:styleName="searchActionKeyStyle"
+        latin:keySpec="!string/ios_key_search|!code/key_enter"
+        latin:backgroundType="action"
+        latin:parentStyle="iosActionKeyStyle" />
+    <switch>
+        <case
+            latin:isMultiLine="true"
+            latin:keyboardLayoutSetElement="alphabetManualShifted"
+        >
+            <key-style
+                latin:styleName="enterKeyStyle"
+                latin:keySpec="!string/ios_key_return|!code/key_shift_enter"
+                latin:parentStyle="defaultEnterKeyStyle" />
+        </case>
+    </switch>
+    <key-style
+        latin:styleName="toSymbolKeyStyle"
+        latin:keySpec="123|!code/key_switch_alpha_symbol"
+        latin:parentStyle="baseForLayoutSwitchKeyStyle" />
+    <key-style
+        latin:styleName="toMoreSymbolKeyStyle"
+        latin:keySpec="\#+=|!code/key_shift"
+        latin:parentStyle="baseForLayoutSwitchKeyStyle" />
+    <key-style
+        latin:styleName="backFromMoreSymbolKeyStyle"
+        latin:keySpec="123|!code/key_shift"
+        latin:parentStyle="baseForLayoutSwitchKeyStyle" />
+</merge>

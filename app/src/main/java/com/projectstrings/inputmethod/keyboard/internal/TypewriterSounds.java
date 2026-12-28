@@ -122,6 +122,7 @@ public final class TypewriterSounds {
             break;
         case Constants.CODE_SHIFT:
         case Constants.CODE_SWITCH_ALPHA_SYMBOL:
+        case Constants.CODE_EMOJI:
             play(mShiftId, 0.9f);
             break;
         default:

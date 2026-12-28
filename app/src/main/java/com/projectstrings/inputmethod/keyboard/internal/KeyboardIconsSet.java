@@ -53,6 +53,12 @@ public final class KeyboardIconsSet {
     public static final String NAME_LANGUAGE_SWITCH_KEY = "language_switch_key";
     public static final String NAME_ZWNJ_KEY = "zwnj_key";
     public static final String NAME_ZWJ_KEY = "zwj_key";
+    public static final String NAME_EMOJI_KEY = "emoji_key";
+    public static final String NAME_IOS_SHIFT_KEY = "ios_shift_key";
+    public static final String NAME_IOS_SHIFT_KEY_SHIFTED = "ios_shift_key_shifted";
+    public static final String NAME_IOS_SHIFT_KEY_LOCKED = "ios_shift_key_locked";
+    public static final String NAME_IOS_DELETE_KEY = "ios_delete_key";
+    public static final String NAME_IOS_EMOJI_KEY = "ios_emoji_key";
 
     private static final SparseIntArray ATTR_ID_TO_ICON_ID = new SparseIntArray();
 
@@ -79,6 +85,12 @@ public final class KeyboardIconsSet {
         NAME_LANGUAGE_SWITCH_KEY,         R.drawable.sym_keyboard_language_switch,
         NAME_ZWNJ_KEY,                    R.drawable.sym_keyboard_zwnj,
         NAME_ZWJ_KEY,                     R.drawable.sym_keyboard_zwj,
+        NAME_EMOJI_KEY,                   R.drawable.sym_keyboard_emoji,
+        NAME_IOS_SHIFT_KEY,               R.drawable.sym_ios_shift,
+        NAME_IOS_SHIFT_KEY_SHIFTED,       R.drawable.sym_ios_shift_shifted,
+        NAME_IOS_SHIFT_KEY_LOCKED,        R.drawable.sym_ios_shift_locked,
+        NAME_IOS_DELETE_KEY,              R.drawable.sym_ios_delete,
+        NAME_IOS_EMOJI_KEY,               R.drawable.sym_ios_emoji,
     };
 
     private static final int NUM_ICONS = NAMES_AND_ATTR_IDS.length / 2;
