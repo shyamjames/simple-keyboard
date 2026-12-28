@@ -4,6 +4,7 @@
 **
 ** Copyright 2012, The Android Open Source Project
 ** Copyright (C) 2025 Raimondas Rimkus
+** Modified by Shyam James, 2026
 **
 ** Licensed under the Apache License, Version 2.0 (the "License");
 ** you may not use this file except in compliance with the License.
@@ -20,7 +21,9 @@
 -->
 
 <resources>
-    <color name="ic_launcher_background">#ECEFF1</color>
+    <color name="ic_launcher_background">#1F1B18</color>
+    <color name="ic_launcher_key">#F3EDE0</color>
+    <color name="ic_launcher_string">#C8321F</color>
 
     <!-- Color resources for LXX_System theme. -->
     <!-- Material theme values @color/material_* are private, so they are copied here. -->

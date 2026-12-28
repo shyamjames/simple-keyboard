@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Copyright (C) 2025 Raimondas Rimkus
+     Modified by Shyam James, 2026
 
      Licensed under the Apache License, Version 2.0 (the "License");
      you may not use this file except in compliance with the License.
@@ -15,27 +16,20 @@
 -->
 
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="42dp"
-    android:height="42dp"
-    android:viewportWidth="42"
-    android:viewportHeight="42">
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
     <group
-        android:translateX="12"
-        android:translateY="12">
+        android:scaleX="0.2115"
+        android:scaleY="0.2115"
+        android:translateX="26.9231"
+        android:translateY="26.9231">
         <path
-            android:fillColor="#5695FD"
-            android:strokeColor="#5695FD"
-            android:strokeWidth="3"
-            android:strokeLineJoin="round"
-            android:pathData="M1,1 17,1 17,5 1,5 z"/>
+            android:fillColor="@color/ic_launcher_key"
+            android:pathData="@string/icon_launcher_key"/>
         <path
-            android:fillColor="#C8CBCD"
-            android:strokeColor="#C8CBCD"
-            android:strokeWidth="1"
-            android:strokeLineJoin="round"
-            android:pathData="@string/icon_launcher_keys"/>
-        <path
-            android:fillColor="@android:color/white"
-            android:pathData="@string/icon_launcher_text"/>
+            android:fillColor="@color/ic_launcher_string"
+            android:pathData="@string/icon_launcher_string"/>
     </group>
 </vector>

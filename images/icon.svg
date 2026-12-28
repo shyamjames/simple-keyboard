@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="title">
+  <title id="title">Project Strings icon</title>
+  <rect width="512" height="512" rx="112" fill="#1F1B18"/>
+  <g transform="translate(60.652 60.652) scale(1.526)">
+    <path fill="#F3EDE0" d="M72,24V232A48,48 0 0 1 24,184V72A48,48 0 0 1 72,24Z M92,24H184A48,48 0 0 1 232,72V184A48,48 0 0 1 184,232H92Z"/>
+    <path fill="#C8321F" d="M118,24H138C138,72 176,72 176,128S138,184 138,232H118C118,176 156,176 156,128S118,80 118,24Z"/>
+  </g>
+</svg>

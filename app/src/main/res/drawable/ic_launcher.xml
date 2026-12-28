@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Copyright (C) 2025 Raimondas Rimkus
+     Modified by Shyam James, 2026
 
      Licensed under the Apache License, Version 2.0 (the "License");
      you may not use this file except in compliance with the License.
@@ -15,33 +16,23 @@
 -->
 
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="28dp"
-    android:height="28dp"
-    android:viewportWidth="28"
-    android:viewportHeight="28">
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
     <path
-        android:fillColor="#EAEDEF"
-        android:strokeColor="#EAEDEF"
-        android:strokeWidth="3"
-        android:strokeLineJoin="round"
-        android:pathData="M2,2 26,2 26,26 2,26 z"/>
+        android:fillColor="@color/ic_launcher_background"
+        android:pathData="M11,2H37A9,9 0 0 1 46,11V37A9,9 0 0 1 37,46H11A9,9 0 0 1 2,37V11A9,9 0 0 1 11,2Z"/>
     <group
-        android:translateX="5"
-        android:translateY="5">
+        android:scaleX="0.1346"
+        android:scaleY="0.1346"
+        android:translateX="6.7692"
+        android:translateY="6.7692">
         <path
-            android:fillColor="#5695FD"
-            android:strokeColor="#5695FD"
-            android:strokeWidth="3"
-            android:strokeLineJoin="round"
-            android:pathData="M1,1 17,1 17,5 1,5 z"/>
+            android:fillColor="@color/ic_launcher_key"
+            android:pathData="@string/icon_launcher_key"/>
         <path
-            android:fillColor="#C8CBCD"
-            android:strokeColor="#C8CBCD"
-            android:strokeWidth="1"
-            android:strokeLineJoin="round"
-            android:pathData="@string/icon_launcher_keys"/>
-        <path
-            android:fillColor="@android:color/white"
-            android:pathData="@string/icon_launcher_text"/>
+            android:fillColor="@color/ic_launcher_string"
+            android:pathData="@string/icon_launcher_string"/>
     </group>
 </vector>
